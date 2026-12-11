@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.3.0"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.4.0"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -56,6 +56,9 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 | `data-enterprise-due-diligence` | "这家公司靠不靠谱""合作前摸个底" | 涉诉 / 失信 / 联系人 / 关联四条读数 + 带来源的风险摘要 | 替用户下"能不能合作"的判断 |
 | `data-content-review` | "复盘这个月""哪条数据最好""为什么这条没起来" | 可比作品表 + 有效选题与形式 + 下轮调整 | 只看公开数据，不碰后台，也不修内容本身 |
 | `data-monetization` | "我该报多少钱""带什么货""选品怎么选" | 同量级报价中位数、候选品、内容角度 | 保证成交或收益 |
+| `data-product-selection` | "选品""这个品能不能做" | 候选品清单 + 毛利估算（四格判断） | 没有平台读数支撑的推荐 |
+| `kalodata` | 查 TikTok Shop 商品/店铺/达人/视频/直播/类目数据 | 榜单与趋势数据（需要 KaloData key） | 非 TikTok 平台；没 key 时估算数据 |
+| `kaloclip` | 商品链接或图片要做视频，或要拆解一条短视频 | 脚本、分镜、成片（按 credits 计）或逐镜拆解 | 未确认就消耗 credits；代替用户发布 |
 | `douyin-open-cli` | 安装 / 升级 / 扫码登录 / 排查抖音开放 CLI | 装好的 CLI 与登录态、可用的命令结果 | 替用户确认授权；写操作必须用户点头 |
 | `photo-poem-blank` | 一张照片要做成填空小诗视频 | 1080×1440 竖版视频、封面、成品静帧 | 编造照片里没有的细节 |
 
@@ -64,6 +67,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 1. 先经 `data-service` 完成报价与授权，再取数；用户没确认付费，不发起计费调用。
 2. 涉及个人信息、企业风险、司法类读数时，单独说明用途、打码展示、不外传。
 3. 报价与能力目录会变，调用前以服务返回的现值（`data_list_capabilities` / `dataGateway__list_scenes`）为准，不引用技能里的历史价格。
+4. 需要 key 的技能（`data-service` 系、`kalodata`、`kaloclip`）先跑技能自带的 `scripts/keys.py check <profile>`；缺 key 时让用户自己生成，并在终端用 `keys.py set` 存到 `~/.didiskill/keys/`，**不要请用户把 key 粘进对话**，也不要把 key 写进文件或提交。
 
 ## 模式 A：新手教程
 
@@ -108,6 +112,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 - **低粉起量 → 拆解**：`data-low-fan-viral` 按平台捞小号爆款 → 挑一条最像"能复制"的交给 `data-viral-teardown`。
 - **取评论 → 复盘**：`data-audience-mining` 挖需求 → `data-content-review` 对回自己的作品表现。
 - **查企业**：`data-enterprise-due-diligence` 单跑即可，涉及个人信息时按硬规则先确认。
+- **TikTok 选品 → 出视频**：`kalodata` 查榜单与趋势 → `data-product-selection` 判四格 → `kaloclip` 出脚本与成片（付费前先确认 credits）。
 
 同一目标出现两种合理解法、且结果性质不同时，说明取舍让用户选，不替用户决定。每多一个技能，说明它补上哪个缺口。
 

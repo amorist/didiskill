@@ -12,6 +12,19 @@ metadata:
 
 这是一个按「能力」卖外部数据的网关：每条能力有 id、参数表、单价、敏感级和可用状态。调用一次扣一次积分，**失败不计费**。要做的事只有一件 —— 用最小的一次调用，拿到用户真正想要的那几行。
 
+## 首次使用：配置 key
+
+这个技能要鹦鹉 AI 数据服务的接入凭证（`Bearer`）。调用前先检查：
+
+```sh
+python3 <本技能目录>/scripts/keys.py check parrot
+```
+
+- 显示「未配置」时，让用户去 `https://parrot.amorist.cn` 的「接入与凭证」签发，然后在终端执行 `python3 <本技能目录>/scripts/keys.py set parrot`，凭证会存到 `~/.didiskill/keys/parrot.env`，权限 0600。
+- 不要请用户把凭证粘进对话，也不要写进 SKILL.md、README、脚本或提交记录。
+- 用 MCP 接入时，凭证放在客户端配置的 `headers.Authorization` 里；用环境变量 `PARROT_DATA_TOKEN` 时 `check` 会显示「已通过环境变量提供」。
+- 导出方式与 kalodata 一致：`set -a; . ~/.didiskill/keys/parrot.env; set +a`。
+
 ## 先选入口
 
 按运行环境选，三者能力、计价、权限完全一致，只是门不同：

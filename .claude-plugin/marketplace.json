@@ -4,8 +4,8 @@
     "name": "amorist"
   },
   "metadata": {
-    "description": "底迪 skill：调度台 + 鹦鹉 AI 数据服务取数流程、抖音开放 CLI、照片填空诗视频等 12 个中文 Agent Skill。",
-    "version": "0.3.0"
+    "description": "底迪 skill：调度台 + 内容技能（选题、对标、拆解、复盘、AI 短视频）+ 电商技能（选品、报价、TikTok Shop 数据）+ 通用工具（数据服务、企业尽调、抖音 CLI），按内容 / 电商 / 通用三类分目录。",
+    "version": "0.4.0"
   },
   "plugins": [
     {
@@ -13,7 +13,7 @@
       "description": "底迪 skill 全量入口兼调度台：接住问题、选出该用的技能并在本轮推进，装一次即获得 skills/ 下全部技能。",
       "source": "./",
       "strict": true,
-      "version": "0.3.0",
+      "version": "0.4.0",
       "category": "toolkit",
       "keywords": [
         "chinese",
@@ -27,10 +27,10 @@
     {
       "name": "data-service",
       "description": "鹦鹉 AI 数据服务的取数手册：发现能力、报价授权、参数体检、调用翻页、异步等待、错误处理与交付规范。",
-      "source": "./skills/data-service",
+      "source": "./skills/general/data-service",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "general",
       "keywords": [
         "data",
         "mcp",
@@ -41,10 +41,10 @@
     {
       "name": "data-competitor-discovery",
       "description": "按赛道圈对标账号，再用同类对标、涨粉趋势、粉丝画像打分，输出可跟进的对标清单。",
-      "source": "./skills/data-competitor-discovery",
+      "source": "./skills/content/data-competitor-discovery",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "content",
       "keywords": [
         "benchmark",
         "accounts",
@@ -55,10 +55,10 @@
     {
       "name": "data-viral-teardown",
       "description": "把一条爆款拆成选题、钩子、结构、互动点与可复用骨架。",
-      "source": "./skills/data-viral-teardown",
+      "source": "./skills/content/data-viral-teardown",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "content",
       "keywords": [
         "content",
         "teardown",
@@ -68,10 +68,10 @@
     {
       "name": "data-trend-radar",
       "description": "多平台热榜、微信指数与全网讨论交叉验证，判断一个选题的时机与切入角度。",
-      "source": "./skills/data-trend-radar",
+      "source": "./skills/content/data-trend-radar",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "content",
       "keywords": [
         "trend",
         "topic",
@@ -81,10 +81,10 @@
     {
       "name": "data-audience-mining",
       "description": "批量取评论与讨论，去噪聚类后把真实需求落成选题库与话术库。",
-      "source": "./skills/data-audience-mining",
+      "source": "./skills/content/data-audience-mining",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "content",
       "keywords": [
         "comments",
         "audience",
@@ -94,10 +94,10 @@
     {
       "name": "data-low-fan-viral",
       "description": "按平台找低粉爆款：抖音原生低粉榜、快手/知乎/Instagram/小红书蒲公英一条直出、B 站/YouTube/TikTok/微博补一次作者资料；每次先让用户选平台。",
-      "source": "./skills/data-low-fan-viral",
+      "source": "./skills/content/data-low-fan-viral",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "content",
       "keywords": [
         "low-fan",
         "viral",
@@ -109,10 +109,10 @@
     {
       "name": "data-enterprise-due-diligence",
       "description": "企业涉诉、失信、联系人与关联四条读数，产出带来源的风险摘要。",
-      "source": "./skills/data-enterprise-due-diligence",
+      "source": "./skills/general/data-enterprise-due-diligence",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "general",
       "keywords": [
         "due-diligence",
         "enterprise",
@@ -122,10 +122,10 @@
     {
       "name": "data-content-review",
       "description": "发布后复盘：回采自己号各平台作品与互动数，建可比作品表，找出有效选题与形式并给出下轮调整。",
-      "source": "./skills/data-content-review",
+      "source": "./skills/content/data-content-review",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "content",
       "keywords": [
         "review",
         "analytics",
@@ -135,10 +135,10 @@
     {
       "name": "data-monetization",
       "description": "定报价与选品的可比口径：同量级报价中位数、可带货候选品与内容角度。",
-      "source": "./skills/data-monetization",
+      "source": "./skills/ecommerce/data-monetization",
       "strict": true,
-      "version": "0.3.0",
-      "category": "data-service",
+      "version": "0.4.0",
+      "category": "ecommerce",
       "keywords": [
         "pricing",
         "ecommerce",
@@ -148,10 +148,10 @@
     {
       "name": "douyin-open-cli",
       "description": "抖音开放 CLI 的安装、登录、调用与升级手册：macOS/Linux 与 Windows 安装、渠道版、扫码登录、写入前预览确认、自动更新与手动升级。",
-      "source": "./skills/douyin-open-cli",
+      "source": "./skills/general/douyin-open-cli",
       "strict": true,
-      "version": "0.3.0",
-      "category": "developer-tools",
+      "version": "0.4.0",
+      "category": "general",
       "keywords": [
         "douyin",
         "cli",
@@ -162,15 +162,56 @@
     {
       "name": "photo-poem-blank",
       "description": "把一张照片做成填空小诗竖版视频：读懂照片、写 3–4 行小诗，把 5–7 个局部抠出来飞进诗句空格，输出带配乐的 1080×1440 视频与封面。",
-      "source": "./skills/photo-poem-blank",
+      "source": "./skills/content/photo-poem-blank",
       "strict": true,
-      "version": "0.3.0",
-      "category": "content-creation",
+      "version": "0.4.0",
+      "category": "content",
       "keywords": [
         "photo",
         "poem",
         "video",
         "ffmpeg"
+      ]
+    },
+    {
+      "name": "data-product-selection",
+      "description": "按平台选品：先定平台，再用能拿到的销量、佣金、评价、复购等读数判断需求、竞争、供给与可拍性，输出候选品与毛利估算。",
+      "source": "./skills/ecommerce/data-product-selection",
+      "strict": true,
+      "version": "0.4.0",
+      "category": "ecommerce",
+      "keywords": [
+        "selection",
+        "product",
+        "ecommerce"
+      ]
+    },
+    {
+      "name": "kalodata",
+      "description": "KaloData 的 TikTok Shop 数据查询：商品/店铺/达人/视频/直播/类目榜单与趋势、以图搜品。需要 KaloData 开放平台 key。",
+      "source": "./skills/ecommerce/kalodata",
+      "strict": true,
+      "version": "0.4.0",
+      "category": "ecommerce",
+      "keywords": [
+        "tiktok",
+        "kalodata",
+        "analytics",
+        "ecommerce"
+      ]
+    },
+    {
+      "name": "kaloclip",
+      "description": "Kaloclip 的 AI 短视频：商品链接或图片 → 脚本 → 成片，也能逐镜拆解参考视频；付费任务按 Kalo Credits 计。需要 KaloData key。",
+      "source": "./skills/content/kaloclip",
+      "strict": true,
+      "version": "0.4.0",
+      "category": "content",
+      "keywords": [
+        "video",
+        "tiktok",
+        "ugc",
+        "ai-video"
       ]
     }
   ]

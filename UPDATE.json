@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
-  "notice": "新增 data-low-fan-viral：按平台找低粉爆款，逐档标清原生榜 / 一条直出 / 需补作者资料 / 无接口",
+  "version": "0.4.0",
+  "notice": "技能按内容 / 电商 / 通用三类分目录；新增 kalodata、kaloclip、data-product-selection；新增 key 检查与保存机制（keys.py）",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

@@ -79,6 +79,30 @@
 | `social.douyin.live_product_search.search` | 直播挂车商品（每次最多 3 条） | `keyword` | ≈¥0.004/次 |
 | `social.tiktok.shop_search.search` | TikTok Shop 商品 | `keyword`（`country`） | ≈¥0.004/10 条 |
 | `social.tiktok.shop_creator.detail` | TikTok 带货达人 | `username`（`country`） | ≈¥0.004/次 |
+| `social.tiktok.shop_hot_products.list` | TikTok 商城热销榜（整榜 ≤50；只有 ID/JP/MX/MY/PH/SG/TH/VN 有榜） | `country` | ≈¥0.005/次 |
+| `social.tiktok.shop_category_products.list` | TikTok 类目商品 | `category_id`（`country`，默认 US） | ≈¥0.005/页 |
+| `social.tiktok.shop_product_detail.detail` | TikTok 商品详情（`sold_count`、评分分布） | `id`（`country`） | ≈¥0.004/次 |
+| `social.kuaishou.shopping_rank.list` | 快手带货榜（`board`：`hosts` / `products`，整榜 ≤50） | — | ≈¥0.005/次 |
+| `commerce.taobao.search` | 淘宝 / 天猫搜索（**带价格、排序或 `tmall_only` 时不能翻页**） | `keyword` | ≈¥0.09/20 条 |
+| `commerce.taobao.list` | 淘宝详情 / 评价 / 问大家（同一入口按 `page` 与模式切） | `url`（商品 ID 或链接） | 按档 |
+| `commerce.jd.search` | 京东搜索（**销量基本为空，别当 0**；按 5 条计费） | `keyword` | ≈¥0.017/5 条 |
+| `commerce.jd.product_price.detail` | 京东到手价 | `item_id` | ≈¥0.04/次 |
+| `commerce.alibaba1688.search` | 1688 找货源（`min_order_quantity`、`repurchase_rate`、`supports_dropship`） | `keyword` | ≈¥0.019/20 条 |
+| `commerce.alibaba1688.image_search.search` | 1688 图搜同款 | `image_url` | ≈¥0.037/5 条 |
+| `commerce.amazon.list` | Amazon 类目畅销榜（`keyword` 传榜页 URL 或类目短名） | `keyword` | ≈¥0.009/20 条 |
+| `commerce.amazon.search` | Amazon 商品搜索 | `keyword` | ≈¥0.015/10 条 |
+| `commerce.amazon.bulk_search_volume.search` | Amazon 月搜索量（**只美国站**） | `keywords`（1–20） | ≈¥0.077/次 |
+| `commerce.amazon.product_competitors.list` | Amazon 竞品 | `asin` | ≈¥0.077/次 |
+| `commerce.amazon.ranked_keywords.list` | Amazon 反查关键词（**最贵一档，锁品后再打**） | `asin` | ≈¥1.87/次 |
+| `commerce.shopee.search` | Shopee 商品搜索（**不传 `country` 默认印尼**） | `keyword`（`country`） | ≈¥0.043/20 条 |
+| `commerce.shopee.trending_searches.search` / `search_suggest.search` | Shopee 热搜词 / 联想词 | `country` | ≈¥0.04/次 |
+| `commerce.ebay.list` | eBay **已售 / 已结束成交**（`days` 默认 30，真实成交侧数据） | `keyword` | ≈¥0.009/20 条 |
+| `commerce.ebay.search` | eBay 在售 | `keyword` | ≈¥0.009/20 条 |
+| `commerce.xianyu.search` | 闲鱼二手在售 | `keyword` | ≈¥0.05/20 条 |
+| `commerce.walmart.search` / `commerce.etsy.search` / `commerce.temu.search` / `commerce.aliexpress.search` | 其余货架搜索（销量多数不回） | `keyword` | ≈¥0.009–0.02 |
+| `commerce.dewu.detail` | 得物按链接查价格概要 | `url` | 按档 |
+
+三个口径要点：**内容平台在 `social.*`、货架电商在 `commerce.*`**（TikTok Shop 例外，仍是 `social.tiktok.shop_*`）；京东销量空是没给、不是 0；「10万+」这类约数是下限，不能当精确基数。
 
 ## 热榜与词热度
 

@@ -70,11 +70,12 @@ def main() -> int:
     rows = []
     for plugin in data.get("plugins", []):
         source = (plugin.get("source") or "").strip()
-        m = re.match(r"^\./skills/([^/]+)/?$", source)
+        m = re.match(r"^\./skills/(?:[^/]+/)?([^/]+)/?$", source)
         if not m:
             continue
         name = m.group(1)
-        skill_md = root / "skills" / name / "SKILL.md"
+        matches = list((root / "skills").glob(f"*/{name}/SKILL.md"))
+        skill_md = matches[0] if matches else (root / "skills" / name / "SKILL.md")
         problems = []
         fm = {}
         if not skill_md.exists():
