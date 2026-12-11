@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
-  "notice": "新增 didi-intro：底迪的自我介绍、四种合作方式与咨询海报，按场景承接商务咨询",
+  "version": "0.6.0",
+  "notice": "新增 grok-bot-university：Grok Bot 大学，可同步 learn.grok.com 的 4 篇文章与 21 门课程，按角色给学习路径",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

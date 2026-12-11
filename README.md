@@ -2,11 +2,11 @@
 
 一堆 Agent 技能，按「内容 / 电商 / 通用」三组来用，目录本身是平铺的，分类只体现在这里的表格和插件清单的 `category` 字段里。
 
-- **内容**（8 个）：选题、对标、拆解、趋势、评论、低粉起量、复盘，另有 AI 短视频和照片小诗视频。
+- **内容**（9 个）：选题、对标、拆解、趋势、评论、低粉起量、复盘，另有 AI 短视频、照片小诗视频，以及 Grok Bot 官方课程的学习入口。
 - **电商**（3 个）：选品、报价与选品口径、TikTok Shop 数据查询。
 - **通用**（3 个）：取数底座、抖音开放 CLI、底迪介绍与合作。
 
-数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和个人信息这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`——它内置了 9 条常见场景链路。
+数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和个人信息这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`——它内置了 10 条常见场景链路。
 
 每个技能是一个独立文件夹，里面一份 `SKILL.md`。放进支持 Agent Skills 的客户端即可被自动发现。
 
@@ -32,6 +32,7 @@
 | [data-low-fan-viral](skills/data-low-fan-viral/SKILL.md) | 按平台找低粉爆款：原生榜 / 一条直出 / 要补作者资料，逐档说清 | "找低粉爆款"" 小号怎么起量的 " |
 | [data-content-review](skills/data-content-review/SKILL.md) | 回采自己号的作品与互动数，建可比作品表，找出有效选题与形式 | "复盘一下这个月"" 哪条数据最好 " |
 | [kaloclip](skills/kaloclip/SKILL.md) | 商品链接或图片 → 脚本 → 成片，也能逐镜拆解参考视频（按 Kalo Credits 计费） | "做条带货视频"" 把这个视频拆成脚本 " |
+| [grok-bot-university](skills/grok-bot-university/SKILL.md) | Grok Bot 大学：官方 4 篇文章全文 + 21 门课程摘要，按角色给路径与推荐，可同步最新内容 | "Grok Bot 是什么""我该学什么" |
 | [photo-poem-blank](skills/photo-poem-blank/SKILL.md) | 读照片 → 写小诗 → 抠局部飞进空格，输出带配乐的竖版视频与封面 | "把这张照片做成小诗视频" |
 
 ### 电商
@@ -46,7 +47,7 @@
 
 ## 场景链路
 
-`/didiskill` 里预排了 9 条，挑一条再按你手上已有的东西删步骤：
+`/didiskill` 里预排了 10 条，挑一条再按你手上已有的东西删步骤：
 
 | 场景 | 链路 |
 | --- | --- |
@@ -59,6 +60,7 @@
 | 单点取数 | data-service 直跑 |
 | 装工具 | douyin-open-cli 单跑 |
 | 自我介绍与合作 | didi-intro 单跑（介绍 → 选档 → 海报） |
+| 学 Grok Bot | grok-bot-university 单跑（查缓存 → 同步 → 给路径） |
 
 每条链路都写明了每一步交出什么、在哪必须停下来问你（付费、个人信息、发布）。链路最多四步，超出就拆成两轮。
 
@@ -111,7 +113,7 @@ MCP 客户端（Claude Code、Cursor 等）：
 npx -y skills add amorist/didiskill -g --all
 ```
 
-只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 15 个技能（14 个业务技能 + 调度台），没有分类子目录）：
+只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 16 个技能（15 个业务技能 + 调度台），没有分类子目录）：
 
 ```bash
 cp -R skills/* ~/.claude/skills/
@@ -188,6 +190,10 @@ didiskill/
     ├── data-content-review/
     ├── kaloclip/                  # 自带 clip CLI 与 keys.py
     ├── photo-poem-blank/
+    ├── grok-bot-university/        # Grok Bot 大学：catalog / 学习路径 / kb.py 同步
+    │   ├── SKILL.md
+    │   ├── references/
+    │   └── scripts/kb.py
     ├── data-product-selection/    # 电商
     ├── data-monetization/
     └── kalodata/                  # 自带 kalo CLI 与 keys.py
