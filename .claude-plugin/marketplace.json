@@ -1,0 +1,161 @@
+{
+  "name": "didiskill",
+  "owner": {
+    "name": "amorist"
+  },
+  "metadata": {
+    "description": "底迪 skill：鹦鹉 AI 数据服务取数流程、抖音开放 CLI、照片填空诗视频等 10 个中文 Agent Skill。",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "didiskill",
+      "description": "底迪 skill 全量入口：安装后一次获得 skills/ 下的全部技能，适合直接整包使用。",
+      "source": "./",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "toolkit",
+      "keywords": [
+        "chinese",
+        "agents",
+        "data",
+        "douyin",
+        "video"
+      ]
+    },
+    {
+      "name": "data-service",
+      "description": "鹦鹉 AI 数据服务的取数手册：发现能力、报价授权、参数体检、调用翻页、异步等待、错误处理与交付规范。",
+      "source": "./skills/data-service",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "data-service",
+      "keywords": [
+        "data",
+        "mcp",
+        "api",
+        "chinese"
+      ]
+    },
+    {
+      "name": "data-competitor-discovery",
+      "description": "按赛道圈对标账号，再用同类对标、涨粉趋势、粉丝画像打分，输出可跟进的对标清单。",
+      "source": "./skills/data-competitor-discovery",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "data-service",
+      "keywords": [
+        "benchmark",
+        "accounts",
+        "douyin",
+        "xiaohongshu"
+      ]
+    },
+    {
+      "name": "data-viral-teardown",
+      "description": "把一条爆款拆成选题、钩子、结构、互动点与可复用骨架。",
+      "source": "./skills/data-viral-teardown",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "data-service",
+      "keywords": [
+        "content",
+        "teardown",
+        "short-video"
+      ]
+    },
+    {
+      "name": "data-trend-radar",
+      "description": "多平台热榜、微信指数与全网讨论交叉验证，判断一个选题的时机与切入角度。",
+      "source": "./skills/data-trend-radar",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "data-service",
+      "keywords": [
+        "trend",
+        "topic",
+        "research"
+      ]
+    },
+    {
+      "name": "data-audience-mining",
+      "description": "批量取评论与讨论，去噪聚类后把真实需求落成选题库与话术库。",
+      "source": "./skills/data-audience-mining",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "data-service",
+      "keywords": [
+        "comments",
+        "audience",
+        "topics"
+      ]
+    },
+    {
+      "name": "data-enterprise-due-diligence",
+      "description": "企业涉诉、失信、联系人与关联四条读数，产出带来源的风险摘要。",
+      "source": "./skills/data-enterprise-due-diligence",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "data-service",
+      "keywords": [
+        "due-diligence",
+        "enterprise",
+        "risk"
+      ]
+    },
+    {
+      "name": "data-content-review",
+      "description": "发布后复盘：回采自己号各平台作品与互动数，建可比作品表，找出有效选题与形式并给出下轮调整。",
+      "source": "./skills/data-content-review",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "data-service",
+      "keywords": [
+        "review",
+        "analytics",
+        "content"
+      ]
+    },
+    {
+      "name": "data-monetization",
+      "description": "定报价与选品的可比口径：同量级报价中位数、可带货候选品与内容角度。",
+      "source": "./skills/data-monetization",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "data-service",
+      "keywords": [
+        "pricing",
+        "ecommerce",
+        "selection"
+      ]
+    },
+    {
+      "name": "douyin-open-cli",
+      "description": "抖音开放 CLI 的安装、登录、调用与升级手册：macOS/Linux 与 Windows 安装、渠道版、扫码登录、写入前预览确认、自动更新与手动升级。",
+      "source": "./skills/douyin-open-cli",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "developer-tools",
+      "keywords": [
+        "douyin",
+        "cli",
+        "openapi",
+        "install"
+      ]
+    },
+    {
+      "name": "photo-poem-blank",
+      "description": "把一张照片做成填空小诗竖版视频：读懂照片、写 3–4 行小诗，把 5–7 个局部抠出来飞进诗句空格，输出带配乐的 1080×1440 视频与封面。",
+      "source": "./skills/photo-poem-blank",
+      "strict": true,
+      "version": "0.1.0",
+      "category": "content-creation",
+      "keywords": [
+        "photo",
+        "poem",
+        "video",
+        "ffmpeg"
+      ]
+    }
+  ]
+}

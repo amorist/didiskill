@@ -1,0 +1,109 @@
+---
+name: data-service
+description: 鹦鹉 AI 数据服务（[parrot.amorist.cn](https://parrot.amorist.cn)）的取数手册 —— 怎样发现一条能力、报价并取得付费授权、体检参数、调用与翻页、等异步任务、处理错误，以及结果该怎么交付。用户要在对话里查企业 / 个人 / 车辆 / 司法 / 运营商 / 社媒 / 全网搜索 / 电商商品等外部数据，或要接 MCP、排查 4xx / 额度 / 空结果时使用。单条业务链路的完整打法见同仓库的 data-competitor-discovery、data-viral-teardown、data-trend-radar、data-audience-mining、data-content-review、data-monetization、data-enterprise-due-diligence。
+---
+
+# 数据服务
+
+这是一个按「能力」卖外部数据的网关：每条能力有 id、参数表、单价、敏感级和可用状态。调用一次扣一次积分，**失败不计费**。要做的事只有一件 —— 用最小的一次调用，拿到用户真正想要的那几行。
+
+## 先选入口
+
+按运行环境选，三者能力、计价、权限完全一致，只是门不同：
+
+
+
+| 环境            | 用什么                     | 工具 / 端点                                                                                                                                                                                                     |
+| ------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 鹦鹉 AI 桌面（对话里） | 插件工具，自带人工确认门            | `dataGateway__list_scenes` → `dataGateway__plan` → `dataGateway__call` → `dataGateway__get_usage`                                                                                                           |
+| 任意 MCP 客户端    | 远程 MCP（Streamable HTTP） | `POST https://parrot.amorist.cn/mcp`，`Authorization: Bearer <接入凭证>`；工具 `data_list_capabilities` / `data_describe_capability` / `data_call_capability` / `data_get_job` / `data_wait_job` / `data_get_usage` |
+| 脚本 / 后端       | REST                    | `GET /api/data/capabilities`、`POST /api/data/call`、`GET /api/data/jobs/{jobId}`、`GET /api/data/usage`，同一把 Bearer                                                                                            |
+
+不管走哪个门，流程都是同一条：**发现 → 报价 → 授权 → 体检 → 调用 → 交付**。
+
+## 五步
+
+
+
+1. **发现。** 按意图搜能力，不按印象编 id。桌面用 `list_scenes`（回执带 `sceneSlug`，调用时要一起传）；MCP 用 `data_list_capabilities`（可带 `search` / `family`）；REST 用 `?search=`。只挑 `lifecycle=stable` 且 `availability=enabled` 的能力。
+
+2. **报价。** 读它的 `paramsSchema`、`pricing`、`sensitivity`，把三件事说清楚：查什么范围、怎么计价（按次 / 按行，每多少行一个单位）、这次最多花多少。
+
+3. **授权。** 非 free 能力必须拿到用户在**独立一轮**里的明确同意；`pii` / `credential` 能力逐条确认。批量查询先在桌面走 `dataGateway__plan` 一次批；MCP / REST 没有批量授权，就逐条报价。
+
+4. **体检。** 必填字段、`url` 是不是完整链接、`page_token` 是否原样回传、`limit` 有没有超过该能力的上限。参数不对会被网关直接拒（`invalid_param`，不计费）。
+
+5. **调用与交付。** 成功看 `data.rows` + `page.hasMore` + `billing`；失败看 `error.class`，按下表处理。交付先给结论，再给表和来源。
+
+## 付费与敏感（硬规则）
+
+
+
+* 「去查一下 / 帮我研究」**不等于**花钱授权。报价要能被拒绝：说清单价与最大敞口，等一句明确的「可以」。
+
+* 每次调用都带上限：MCP 传 `maxCostUsd`，桌面 `call` 的 `options.maxCostUsd`，REST 传 `options.maxCost`。预估超限会直接拒，不调用也不计费。
+
+* `sensitivity` 为 `pii` 或 `credential`（涉诉、征信、婚姻、手机号要素核验等）：**每次单独确认，永不批量放行**；结果只给用户本人，不写进日志、不转述第三方。
+
+* 用户拒绝后不要换参数重试、也不要拆成几条小请求绕过；先问清他为什么不想查。
+
+## 读结果
+
+信封是平的：`{ ok, requestId, capability, data: { rows, count, extra? }, page, billing, timing, error? }`。
+
+
+
+* 行是统一模型：`title` / `text` / `description` / `url` / `postedAt` / `author{name,username,followerCount}` / `metrics{likeCount,commentCount,shareCount,viewCount,collectCount}` / `tags` / `price` / `extra`。平台特有字段在 `extra`，键名保持原样。
+
+* `metrics` 里 `null` 表示**该来源不公开**，不是 0。不要拿 null 去算平均、排名或增长率。
+
+* 翻页：`page.hasMore` 为真时把 `page.cursor` 原样回传；有些能力在行里给 `next_page_token`。换了参数游标即失效，要从第一页重来。
+
+* 空结果不等于失败：`ok: true` + `count: 0` 是「查到了，没有」，照实说；只有 `ok: false` 才是没查成。
+
+## 异步
+
+有些能力一次跑不完，会回 `extra.jobId`（或 `async_required`）。
+
+
+
+* 桌面 / MCP：用 `data_wait_job` 让服务端在这一趟里等，进度会推回来；超时返回的是**当前状态**，不是失败，用同一个 `jobId` 再等一次即可。
+
+* 只想看一眼进度用 `data_get_job`。等待与轮询不计费。
+
+* 任务 `status` 变成 `succeeded` / `failed` / `canceled` 才是终态；结果行在终态才随回执一起返回。
+
+## 失败怎么处理
+
+
+
+| `error.class`                                             | 含义             | 该做什么                         |
+| --------------------------------------------------------- | -------------- | ---------------------------- |
+| `invalid_param` / `invalid_request`                       | 参数或请求结构不对      | 对照 `paramsSchema` 改；不要原样重试   |
+| `not_entitled` / `capability_not_in_key_scope`            | 这把凭证没开这条能力     | 停手，让用户去开通或换凭证                |
+| `quota_exhausted`                                         | 积分不足           | 停手，报余额；不要重试                  |
+| `rate_limited`                                            | 太频繁            | 按 `Retry-After` 退避，最多 1–2 次  |
+| `timeout` / `temporarily_unavailable` / `upstream_failed` | 上游抖动           | 退避后重试 1 次；仍失败就换时间或改异步        |
+| `async_required`                                          | 必须异步           | 改 `async: true` 重新发起         |
+| `job_lookup_failed`                                       | 这一次没查到任务（服务抖动） | 同一个 `jobId` 再查；**不要**判成任务不存在 |
+| `job_not_found`                                           | 确实没有这个任务       | 停手，不要循环                      |
+
+重试要带同一个 `idempotencyKey`，否则可能重复扣费。
+
+## 数据卫生
+
+
+
+* 只取公开数据；不登录、不代发、不碰私信与通讯录。
+
+* 引用带来源链接与抓取时间；「查不到」写成「该来源未返回」，不写成「没有」。
+
+* 不把结果拼成对具体个人的画像或评分，除非用户明确要求且用途合法。手机号、身份证、住址一类字段不进示例、不进日志。
+
+* 同一份数据尽量一次取全（一次调用比五次便宜），但不要为了「以后可能用得上」多翻页。
+
+## 交付
+
+三句话结构：**结论**（一句话回答用户的问题）→ **证据表**（一条一行，带链接与时间）→ **边界**（覆盖了什么、花了多少、哪里没查到）。没有数据支撑的判断不要写成结论。
+
+请求示例与错误码细节见 [references/access.md](references/access.md)；能力 id、必填参数与计价档见 [references/capabilities.md](references/capabilities.md)。

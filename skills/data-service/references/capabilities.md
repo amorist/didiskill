@@ -1,0 +1,135 @@
+# 能力速查
+
+三条使用规则：
+
+1. **id 以目录现值为准。** 同平台里多个动作归到同一个动词时，id 会带动作段（`social.xiaohongshu.note.detail`、`social.douyin.video.detail`），所以不要拿「平台 + 动词」直拼。下表是常用起点，调用前用 `data_list_capabilities` / `data_describe_capability` 核一遍。
+2. **价格只是量级**（人民币，单次），随汇率与上游调价变动；`per_row` 的能力会随 `limit` 放大，报价以目录里的 `pricing` 为准。
+3. **只列常用**。社交目录本身有八百多条（含快手、Instagram、TikTok、YouTube、Twitter、Reddit、点评、电商、招聘等），要哪个平台按 `family` / `search` 现查。
+
+## 社媒 · 内容
+
+| 能力 id | 用途 | 必填参数 | 量级 |
+| --- | --- | --- | --- |
+| `social.xiaohongshu.search` | 关键词搜笔记 | `keyword`（`sort` / `date_range` / `content_type` / `page_token`） | ≈¥0.037/次 |
+| `social.xiaohongshu.note.detail` | 笔记全文、图集、话题 | `url`（保留 `xsec_token`） | ≈¥0.037/次 |
+| `social.xiaohongshu.comments` | 一级评论 | `url`（`sort` / `page_token`） | ≈¥0.037/页 |
+| `social.xiaohongshu.sub_comments.comments` | 楼中楼 | `url` + `comment_id` | ≈¥0.037/页 |
+| `social.xiaohongshu.comments_batch.comments` | 多链接评论一次取 | `urls`（1–20 条） | 按目标数 |
+| `social.xiaohongshu.user_posts.list` | 账号笔记列表 | `user_id` | ≈¥0.037/页 |
+| `social.xiaohongshu.hashtag.list` | 话题页内容 | `topic_id` | ≈¥0.037/页 |
+| `social.douyin.search` | 关键词搜视频 | `keyword`（`sort` / `publish_time`） | ≈¥0.056/10 条 |
+| `social.douyin.video.detail` | 单条视频详情 | `url` | ≈¥0.004/次 |
+| `social.douyin.transcript` | 口播文稿 | `url` | ≈¥0.004/次 |
+| `social.douyin.comments` | 评论（每页约 20 条） | `url` | ≈¥0.004/页 |
+| `social.douyin.danmaku.list` | 弹幕 | `url` | ≈¥0.004/页 |
+| `social.douyin.user_posts.list` | 作品列表 | `user_id`（secUid，`MS4w` 开头） | ≈¥0.004/页 |
+| `social.bilibili.search` | 搜视频 | `keyword` | ≈¥0.004/20 条 |
+| `social.bilibili.video.detail` | 视频详情 | `url` | ≈¥0.004/次 |
+| `social.bilibili.transcript` | 字幕文稿 | `url` | ≈¥0.004/次 |
+| `social.bilibili.danmaku.list` | 第一分 P 弹幕 | `url` | ≈¥0.004/次 |
+| `social.weibo.search` | 微博搜索 | `keyword` | ≈¥0.005/11 条 |
+| `social.zhihu.search` | 知乎搜索 | `keyword` | ≈¥0.005/20 条 |
+| `social.wechat_oa.article_search.search` | 公众号文章搜索 | `keyword` | ≈¥0.037/次 |
+| `social.wechat_oa.account_articles.list` | 公众号历史文章 | `account`（微信号 / `gh_` ID） | ≈¥0.037/页 |
+| `social.wechat_oa.article_metrics.detail` | 单篇传播数据 | `url` | ≈¥0.037/次 |
+
+> 公众号与小红书是「贵档」（≈¥0.037/次），抖音 / B 站 / 微博 / 知乎 / YouTube 是「便宜档」。同一个结论优先用便宜档交叉验证，只有必须时才打贵档。
+
+## 社媒 · 账号与自有作品（复盘用）
+
+| 能力 id | 用途 | 必填参数 | 量级 |
+| --- | --- | --- | --- |
+| `social.douyin.creator_search.search` | 达人搜索（账号发现） | `keyword`（`follower_range` / `user_type`） | ≈¥0.004/20 个 |
+| `social.douyin.profile.detail` | 账号资料 | `user_id` | ≈¥0.004/次 |
+| `social.douyin.creator_benchmark.detail` | 同类达人对比 | `user_id`（secUid） | ≈¥0.004/次 |
+| `social.douyin.creator_trend.list` | 涨粉趋势 | `user_id`（secUid） | ≈¥0.004/次 |
+| `social.douyin.creator_audience.detail` | 粉丝画像 | `user_id`（`dimension`：设备价带 / 性别 / 年龄 / 省份） | ≈¥0.004/次 |
+| `social.douyin.xingtu_creator_search.search` | 星图达人搜索（带商业指数与三档报价） | `keyword` | ≈¥0.004/20 个 |
+| `social.douyin.xingtu_creator_rankings.list` | 星图榜单 | `industry` + `ranking_type` + `time_window` | ≈¥0.004/次 |
+| `social.douyin.xingtu_rate_card.detail` | 星图报价明细 | `douyin_id`（抖音号，不是 secUid） | ≈¥0.004/次 |
+| `social.douyin.xingtu_creator_analytics.detail` | 星图达人分析 | `douyin_id` | ≈¥0.004/次 |
+| `social.xiaohongshu.search_users.search` | 用户搜索（找博主） | `keyword`（`follower_range` / `user_type`） | ≈¥0.037/页 |
+| `social.xiaohongshu.profile.detail` | 小红书账号资料 | `user_id` | ≈¥0.037/次 |
+| `social.xiaohongshu.user_posts.list` | 账号笔记列表 | `user_id` | ≈¥0.037/页 |
+| `social.douyin.user_posts.list` | 账号作品列表 | `user_id`（`since` / `until` 可选） | ≈¥0.004/页 |
+| `social.bilibili.profile.detail` | UP 主资料 | `user_id`（数字 mid） | ≈¥0.004/次 |
+| `social.bilibili.user_posts.list` | UP 主作品列表 | `user_id` | ≈¥0.004/页 |
+| `social.kuaishou.user_posts.list` | 快手作品列表 | `user_id` | ≈¥0.004/页 |
+| `social.youtube.profile.detail` | 频道资料 | `url`（频道 URL） | ≈¥0.004/次 |
+| `social.youtube.user_posts.list` | 频道视频列表 | `url`（频道 URL） | ≈¥0.004/10 条 |
+| `social.instagram.profile.detail` | IG 账号资料 | `username` | ≈¥0.004/次 |
+| `social.instagram.user_posts.list` | IG 帖子列表（异步） | `username` | ≈¥0.004/30 条 |
+| `social.wechat_oa.account_search.search` | 公众号搜索 | `keyword` | ≈¥0.1/20 个 |
+| `social.wechat_oa.account_profile.detail` | 公众号资料 | `account`（微信号 / `gh_` ID） | ≈¥0.05/次 |
+| `social.wechat_oa.account_articles.list` | 公众号历史文章 | `account` | ≈¥0.05/30 篇 |
+| `social.wechat_oa.account_today_articles.list` | 公众号当日文章 | `account` | ≈¥0.05/次 |
+| `social.wechat_oa.article_metrics.detail` | 单篇传播数据（阅读/在看/点赞） | `url` | ≈¥0.037/次 |
+
+## 电商与选品
+
+| 能力 id | 用途 | 必填参数 | 量级 |
+| --- | --- | --- | --- |
+| `social.douyin.product_search.search` | 抖音商品搜索 | `keyword` | ≈¥0.05/次 |
+| `social.douyin.product_detail.detail` | 抖音商品详情 | `product_id`（从搜索结果取） | ≈¥0.05/次 |
+| `social.douyin.live_product_search.search` | 直播挂车商品（每次最多 3 条） | `keyword` | ≈¥0.004/次 |
+| `social.tiktok.shop_search.search` | TikTok Shop 商品 | `keyword`（`country`） | ≈¥0.004/10 条 |
+| `social.tiktok.shop_creator.detail` | TikTok 带货达人 | `username`（`country`） | ≈¥0.004/次 |
+
+## 热榜与词热度
+
+| 能力 id | 用途 | 必填参数 | 量级 |
+| --- | --- | --- | --- |
+| `social.xiaohongshu.trending.list` | 小红书热榜 | — | ≈¥0.037/次 |
+| `social.douyin.trending.list` | 抖音热榜（`boards`：hotspot / seeding / entertainment …） | — | ≈¥0.004/次 |
+| `social.douyin.trending_history.list` | 抖音热榜历史（`hours` 1–168） | — | ≈¥0.004/次 |
+| `social.weibo.trending.list` | 微博热搜 | — | 便宜档 |
+| `social.twitter.trending.list` | X / Twitter 趋势 | — | 便宜档 |
+| `social.wechat_oa.wechat_index.list` | 微信指数（相对值） | `keyword` | ≈¥0.037/次 |
+| `social.wechat_oa.search_suggestions.search` | 微信搜索联想词 | `keyword` | ≈¥0.037/次 |
+
+## 全网搜索（统一 ≈¥0.005/次）
+
+`q` 是查询词（不是 `query`）；`reverse_image` / `similar` / `read` / `crawl` 收 `url`。
+
+| 能力 id | 用途 | 备注 |
+| --- | --- | --- |
+| `search.web` | 通用网页搜索 | 支持站内限定、时间窗、翻页 |
+| `search.news` | 新闻搜索 | 判断"媒体在不在说" |
+| `search.forum` | 真人讨论（论坛 / 社区） | 与官方说法冲突时以具体场景描述为准 |
+| `search.read` | 抓指定 URL 正文 | 详情取不全时用它补原文 |
+| `search.crawl` | 爬一个站点的多页 | 长任务，十几秒到几分钟 |
+| `search.similar` | 找语义相似页面 | 关键词搜不到的长尾 |
+| `search.reverse_image` | 反向图搜 | 用图片 URL 找用过它的页面 |
+| `search.related` | 搜索联想词 | 看词的需求侧写法 |
+| `search.product` | 商品搜索与比价 | |
+| `search.media` | 图片 / 视频搜索 | `kind` 指定类型 |
+| `search.semantic` | 语义检索 | 用一句话描述，不要堆关键词 |
+| `search.deep` | 深度搜索（带正文） | `full=true` 取全文 |
+| `search.crosscheck` | 多机制交叉验证 | ≈¥0.02/次，要"这个说法靠不靠得住"时用 |
+
+## 核验族（逐条付费、多含个人信息）
+
+这一族全部是 **`pii` / `credential` 敏感级**：每次调用单独确认，不批量放行，结果不外传。
+
+| 能力 id | 用途 | 必填参数 | 量级 |
+| --- | --- | --- | --- |
+| `legal.company.litigation.search` | 企业涉诉 | `Id`（统一社会信用代码）+ `name`（企业全名） | ≈¥0.5/条 |
+| `legal.company.dishonest.search` | 企业失信被执行 | `id`（组织机构代码）+ `name` | ≈¥0.33/条 |
+| `enterprise.contact.mobile.query` | 企业联系人 | `name` + `credit_no` | ≈¥1/条 |
+| `enterprise.relation.query` | 人企关系 | `idno`（身份证号含 X 大写的 MD5） | ≈¥0.5/条 |
+| `legal.personal.dishonest.search` | 个人失信 | `id`（身份证号）+ `name` | ≈¥0.33/条 |
+| `legal.personal.litigation.search` | 个人涉诉 | `id`（身份证号）+ `name` | ≈¥0.5/条 |
+| `legal.personal.labor-arbitration.query` | 劳动仲裁 | `id` + `name` | ≈¥2.5/条 |
+| `logistics.credit.negative.query` | 个人不良信息 | `id` + `name` | ≈¥0.8/条 |
+| `gov.marriage.single.query` | 个人婚姻状态 | `id_card` + `name` | ≈¥0.6/条 |
+| `finance.social-capacity.evaluate` | 社保经济能力评估 | `name` + `idCard` + `phone` | ≈¥3.5/条 |
+| `telecom.identity.two-element.verify` | 运营商二要素（姓名 + 手机） | `name` + `mobile` | ≈¥0.2/条 |
+| `telecom.identity.three-element.verify` | 运营商三要素 | `mobile` + `idNum` + `name` | ≈¥0.2/条 |
+| `vehicle.identity.vin.query` | 车牌查 VIN | `plateNumber`（`plateType` 可选） | ≈¥1/条 |
+| `vehicle.info.five.query` | 车辆五项信息 | `license`（车牌或车架号） | ≈¥1.3/条 |
+| `vehicle.record.transfer.query` | 过户记录（详版） | `vin` | ≈¥3.6/条 |
+| `vehicle.asset.estimate.query` | 车辆估值 | `carNumber` / `vin` / `cardNo` 三者至少一个 | ≈¥2/条 |
+| `vehicle.asset.total-value.query` | 名下车辆总价值 | `idCard` | ≈¥2.9/条 |
+| `vehicle.owner.plate.query` | 名下车辆车牌 | `id_card` | ≈¥1.6/条 |
+
+> 身份证号一律**先本地哈希再传**（`enterprise.relation.query` 要的就是 MD5），不要把明文身份证写进对话、日志或示例。
