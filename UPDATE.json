@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
-  "notice": "新增 grok-bot-university：Grok Bot 大学，可同步 learn.grok.com 的 4 篇文章与 21 门课程，按角色给学习路径",
+  "version": "0.6.1",
+  "notice": "移除能力速查里的企业涉诉、企业失信、企业联系人、人企关系四条企业尽调读数",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

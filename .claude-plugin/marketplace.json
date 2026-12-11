@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "按内容 / 电商 / 通用三类标注（category 字段），目录保持平铺",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "plugins": [
     {
@@ -13,7 +13,7 @@
       "description": "底迪 skill 全量入口兼调度台：接住问题、选出该用的技能并在本轮推进，装一次即获得 skills/ 下全部技能。",
       "source": "./",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "toolkit",
       "keywords": [
         "chinese",
@@ -29,7 +29,7 @@
       "description": "鹦鹉 AI 数据服务的取数手册：发现能力、报价授权、参数体检、调用翻页、异步等待、错误处理与交付规范。",
       "source": "./skills/data-service",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "general",
       "keywords": [
         "data",
@@ -43,7 +43,7 @@
       "description": "按赛道圈对标账号，再用同类对标、涨粉趋势、粉丝画像打分，输出可跟进的对标清单。",
       "source": "./skills/data-competitor-discovery",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "benchmark",
@@ -57,7 +57,7 @@
       "description": "把一条爆款拆成选题、钩子、结构、互动点与可复用骨架。",
       "source": "./skills/data-viral-teardown",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "content",
@@ -70,7 +70,7 @@
       "description": "多平台热榜、微信指数与全网讨论交叉验证，判断一个选题的时机与切入角度。",
       "source": "./skills/data-trend-radar",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "trend",
@@ -83,7 +83,7 @@
       "description": "批量取评论与讨论，去噪聚类后把真实需求落成选题库与话术库。",
       "source": "./skills/data-audience-mining",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "comments",
@@ -96,7 +96,7 @@
       "description": "按平台找低粉爆款：抖音原生低粉榜、快手/知乎/Instagram/小红书蒲公英一条直出、B 站/YouTube/TikTok/微博补一次作者资料；每次先让用户选平台。",
       "source": "./skills/data-low-fan-viral",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "low-fan",
@@ -111,7 +111,7 @@
       "description": "发布后复盘：回采自己号各平台作品与互动数，建可比作品表，找出有效选题与形式并给出下轮调整。",
       "source": "./skills/data-content-review",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "review",
@@ -124,7 +124,7 @@
       "description": "定报价与选品的可比口径：同量级报价中位数、可带货候选品与内容角度。",
       "source": "./skills/data-monetization",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "ecommerce",
       "keywords": [
         "pricing",
@@ -137,7 +137,7 @@
       "description": "抖音开放 CLI 的安装、登录、调用与升级手册：macOS/Linux 与 Windows 安装、渠道版、扫码登录、写入前预览确认、自动更新与手动升级。",
       "source": "./skills/douyin-open-cli",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "general",
       "keywords": [
         "douyin",
@@ -151,7 +151,7 @@
       "description": "把一张照片做成填空小诗竖版视频：读懂照片、写 3–4 行小诗，把 5–7 个局部抠出来飞进诗句空格，输出带配乐的 1080×1440 视频与封面。",
       "source": "./skills/photo-poem-blank",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "photo",
@@ -165,7 +165,7 @@
       "description": "按平台选品：先定平台，再用能拿到的销量、佣金、评价、复购等读数判断需求、竞争、供给与可拍性，输出候选品与毛利估算。",
       "source": "./skills/data-product-selection",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "ecommerce",
       "keywords": [
         "selection",
@@ -178,7 +178,7 @@
       "description": "KaloData 的 TikTok Shop 数据查询：商品/店铺/达人/视频/直播/类目榜单与趋势、以图搜品。需要 KaloData 开放平台 key。",
       "source": "./skills/kalodata",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "ecommerce",
       "keywords": [
         "tiktok",
@@ -192,7 +192,7 @@
       "description": "底迪（AI 商业落地顾问）的自我介绍与商务承接：身份与能力介绍、四种合作方式与价格、按问题选档、咨询海报，引导加微信备注「合作」。",
       "source": "./skills/didi-intro",
       "strict": false,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "general",
       "keywords": [
         "底迪",
@@ -209,7 +209,7 @@
       "description": "Grok Bot 大学：从 learn.grok.com 学 Grok Bot / Grok Build / Grok University 的公开文章与课程，按角色给学习路径、课程推荐与认证说明，支持同步最新内容。",
       "source": "./skills/grok-bot-university",
       "strict": false,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "grok bot",
@@ -226,7 +226,7 @@
       "description": "Kaloclip 的 AI 短视频：商品链接或图片 → 脚本 → 成片，也能逐镜拆解参考视频；付费任务按 Kalo Credits 计。需要 KaloData key。",
       "source": "./skills/kaloclip",
       "strict": true,
-      "version": "0.6.0",
+      "version": "0.6.1",
       "category": "content",
       "keywords": [
         "video",

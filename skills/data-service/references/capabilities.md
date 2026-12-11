@@ -146,10 +146,6 @@
 
 | 能力 id | 用途 | 必填参数 | 量级 |
 | --- | --- | --- | --- |
-| `legal.company.litigation.search` | 企业涉诉 | `Id`（统一社会信用代码）+ `name`（企业全名） | ≈¥0.5/条 |
-| `legal.company.dishonest.search` | 企业失信被执行 | `id`（组织机构代码）+ `name` | ≈¥0.33/条 |
-| `enterprise.contact.mobile.query` | 企业联系人 | `name` + `credit_no` | ≈¥1/条 |
-| `enterprise.relation.query` | 人企关系 | `idno`（身份证号含 X 大写的 MD5） | ≈¥0.5/条 |
 | `legal.personal.dishonest.search` | 个人失信 | `id`（身份证号）+ `name` | ≈¥0.33/条 |
 | `legal.personal.litigation.search` | 个人涉诉 | `id`（身份证号）+ `name` | ≈¥0.5/条 |
 | `legal.personal.labor-arbitration.query` | 劳动仲裁 | `id` + `name` | ≈¥2.5/条 |
@@ -165,4 +161,4 @@
 | `vehicle.asset.total-value.query` | 名下车辆总价值 | `idCard` | ≈¥2.9/条 |
 | `vehicle.owner.plate.query` | 名下车辆车牌 | `id_card` | ≈¥1.6/条 |
 
-> 身份证号一律**先本地哈希再传**（`enterprise.relation.query` 要的就是 MD5），不要把明文身份证写进对话、日志或示例。
+> 身份证号一律**先本地哈希再传**（部分能力要的就是含 X 大写的 MD5），不要把明文身份证写进对话、日志或示例。
