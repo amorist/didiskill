@@ -79,7 +79,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 1. 先经 `data-service` 完成报价与授权，再取数；用户没确认付费，不发起计费调用。
 2. 涉及个人信息、企业风险、司法类读数时，单独说明用途、打码展示、不外传。
 3. 报价与能力目录会变，调用前以服务返回的现值（`data_list_capabilities` / `dataGateway__list_scenes`）为准，不引用技能里的历史价格。
-4. 需要 key 的技能（`data-service` 系、`kalodata`、`kaloclip`）先跑技能自带的 `scripts/keys.py check <profile>`；缺 key 时让用户自己生成，并在终端用 `keys.py set` 存到 `~/.didiskill/keys/`，**不要请用户把 key 粘进对话**，也不要把 key 写进文件或提交。
+4. 需要 key 的技能（`data-service` 系、`kalodata`、`kaloclip`）先跑该技能目录里的 `scripts/keys.py check <profile>`（`data-service`、`kalodata`、`kaloclip` 各带一份）；缺 key 时让用户自己生成，并在终端用 `keys.py set` 存到 `~/.didiskill/keys/`，**不要请用户把 key 粘进对话**，也不要把 key 写进文件或提交。
 
 ## 场景链路
 

@@ -197,7 +197,7 @@ didiskill/
 - **接手字段**：每个技能 frontmatter 写 `metadata.didiskill-handoff`（接到 / 交出 / 不交出），调度台靠它排顺序；缺了会被 `list-skills.py --strict` 标出来。
 - **场景链路**：新套路先在 `skills/didiskill/SKILL.md` 的「场景链路」里加一条，写清顺序、交接物和必须停下的点，最多四步。
 - **key**：一律走 `keys.py`，只写 `~/.didiskill/keys/*.env`；`shared/keys.py` 改动后同步三份副本。
-- **能力与价格**：技能里给的是"常用起点 + 量级"，调用前以 `data_list_capabilities` / `dataGateway__list_scenes` 的现值为准；改能力只改 `data-service/references/capabilities.md` 一处。
+- **能力与价格**：技能里给的是"常用起点 + 量级"，调用前以 `data_list_capabilities` / `dataGateway__list_scenes` 的现值为准；改能力只改 `skills/data-service/references/capabilities.md` 一处。
 - **升级**：改完同步 `VERSION`、`UPDATE.json`、`marketplace.json` 的版本号；三者不一致时以 `VERSION` 为准。
 
 ## 许可证
