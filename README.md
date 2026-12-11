@@ -6,7 +6,7 @@
 - **电商**（3 个）：选品、报价与选品口径、TikTok Shop 数据查询。
 - **通用**（3 个）：取数底座、抖音开放 CLI、底迪介绍与合作。
 
-数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和敏感数据这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`——它内置了 10 条常见场景链路。
+数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和敏感数据这两道门由你点头。不确定选哪个，先把问题丢给 `/didi`——它内置了 10 条常见场景链路。
 
 每个技能是一个独立文件夹，里面一份 `SKILL.md`。放进支持 Agent Skills 的客户端即可被自动发现。
 
@@ -16,7 +16,7 @@
 
 | 技能 | 用途 | 什么时候用 |
 | --- | --- | --- |
-| [didiskill](skills/didiskill/SKILL.md) | 调度台：判断该直接回答还是调技能，按场景链路排顺序与交接 | 不知道用哪个 / 第一次用 / 要组合多个技能 |
+| [didi](skills/didi/SKILL.md) | 调度台：判断该直接回答还是调技能，按场景链路排顺序与交接 | 不知道用哪个 / 第一次用 / 要组合多个技能 |
 | [data-service](skills/data-service/SKILL.md) | 取数底座：入口选择、报价与授权、参数体检、翻页、异步、错误处理、交付规范 | 要接 MCP / 排查 4xx / 额度 / 空结果 |
 | [didi-intro](skills/didi-intro/SKILL.md) | 底迪的身份与能力介绍、四种合作方式（咨询 / Agent 搭建 / 轻陪跑 / 企业培训）与报价、咨询海报 | "你是谁""怎么合作""有没有陪跑" |
 | [douyin-open-cli](skills/douyin-open-cli/SKILL.md) | 抖音开放 CLI 的安装、扫码登录、命令探查、写入前预览与自动升级 | "装一下抖音 CLI"" 升级 douyin-open-cli " |
@@ -47,7 +47,7 @@
 
 ## 场景链路
 
-`/didiskill` 里预排了 10 条，挑一条再按你手上已有的东西删步骤：
+`/didi` 里预排了 10 条，挑一条再按你手上已有的东西删步骤：
 
 | 场景 | 链路 |
 | --- | --- |
@@ -113,7 +113,7 @@ MCP 客户端（Claude Code、Cursor 等）：
 npx -y skills add amorist/didiskill -g --all
 ```
 
-只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 16 个技能（15 个业务技能 + 调度台），没有分类子目录）：
+只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 15 个技能（14 个业务技能 + 调度台 `didi`），没有分类子目录）：
 
 ```bash
 cp -R skills/* ~/.claude/skills/
@@ -126,18 +126,18 @@ Claude Code 插件市场方式：
 
 ```bash
 claude plugin marketplace add amorist/didiskill
-claude plugin install didiskill@didiskill        # 全量
+claude plugin install didi@didiskill             # 全量（含调度台）
 claude plugin install photo-poem-blank@didiskill # 或单个技能
 ```
 
 ## 怎么用
 
-`/didiskill` 是调度台，不确定用哪个技能时把问题直接丢给它：
+`/didi` 是调度台，不确定用哪个技能时把问题直接丢给它：
 
 ```text
-/didiskill 我做的课续费率低，想先看看同行怎么卖、我该报什么价
-/didiskill 这条视频为什么火，我想照着做一条
-/didiskill 帮我看看美国站最近什么品在起量
+/didi 我做的课续费率低，想先看看同行怎么卖、我该报什么价
+/didi 这条视频为什么火，我想照着做一条
+/didi 帮我看看美国站最近什么品在起量
 ```
 
 已经知道要用哪个技能时，直接点名，省一次路由：
@@ -150,7 +150,7 @@ claude plugin install photo-poem-blank@didiskill # 或单个技能
 调度台只做选择与交接，报价、付费、敏感数据这几道门由你当轮决定。想核对它到底装了哪些技能，运行：
 
 ```bash
-python3 skills/didiskill/scripts/list-skills.py
+python3 skills/didi/scripts/list-skills.py
 ```
 
 ## 目录结构
@@ -166,7 +166,7 @@ didiskill/
 ├── shared/
 │   └── keys.py                    # key 检查与保存的实现，分发到三个需要 key 的技能
 └── skills/
-    ├── didiskill/                 # 调度台入口：路由 + 9 条场景链路
+    ├── didi/                      # 调度台入口（/didi）：路由 + 10 条场景链路
     │   ├── SKILL.md
     │   └── scripts/
     │       ├── list-skills.py     # 按 marketplace.json 列出候选与接手字段
@@ -203,7 +203,7 @@ didiskill/
 
 - **分类**：不加目录层级，分类只写在两处——`marketplace.json` 每个 plugin 的 `category`（`content` / `ecommerce` / `general`）和上面三组表格；新增技能放进 `skills/<name>/` 即可被 `list-skills.py` 扫到。
 - **接手字段**：每个技能 frontmatter 写 `metadata.didiskill-handoff`（接到 / 交出 / 不交出），调度台靠它排顺序；缺了会被 `list-skills.py --strict` 标出来。
-- **场景链路**：新套路先在 `skills/didiskill/SKILL.md` 的「场景链路」里加一条，写清顺序、交接物和必须停下的点，最多四步。
+- **场景链路**：新套路先在 `skills/didi/SKILL.md` 的「场景链路」里加一条，写清顺序、交接物和必须停下的点，最多四步。
 - **key**：一律走 `keys.py`，只写 `~/.didiskill/keys/*.env`；`shared/keys.py` 改动后同步三份副本。
 - **能力与价格**：技能里给的是"常用起点 + 量级"，调用前以 `data_list_capabilities` / `dataGateway__list_scenes` 的现值为准；改能力只改 `skills/data-service/references/capabilities.md` 一处。
 - **升级**：改完同步 `VERSION`、`UPDATE.json`、`marketplace.json` 的版本号；三者不一致时以 `VERSION` 为准。

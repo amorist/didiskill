@@ -1,5 +1,5 @@
 {
-  "version": "0.6.3",
-  "notice": "读能力范围不再列运营商与车辆：范围声明改为「身份核验、个人资产与要素校验类读数」统一表述",
+  "version": "0.7.0",
+  "notice": "调用名改为 /didi（原 /didiskill）：调度台技能与插件名统一为 didi，仓库名仍为 didiskill",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

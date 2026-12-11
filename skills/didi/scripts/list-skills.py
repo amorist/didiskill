@@ -8,7 +8,7 @@
 
 权威源是仓库根的 .claude-plugin/marketplace.json：只有 source 指向
 ./skills/<名字> 的条目进入候选（兼容旧的三层 ./skills/<类>/<名字>），
-调度台自身（source 为 ./）不在候选内。
+调度台自身（source 为 ./，名字 didi）不在候选内。
 """
 
 import json

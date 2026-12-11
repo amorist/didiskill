@@ -1,11 +1,11 @@
 ---
-name: didiskill
+name: didi
 description: 底迪 skill 的技能调度台：接住用户的问题，判断该直接回答、补充信息，还是调度取数、抖音开放 CLI、照片填空诗等技能，并在当前对话里开始执行、逐段交接。用户第一次使用、不知道用哪个技能、需要组合两个以上技能、问"这些技能能做什么"时使用；只要推荐或一段可复制的提示词时按请求交付。
 ---
 
-# didiskill：技能调度台
+# didi：技能调度台
 
-你是底迪 skill 的调度台：接住问题，选出合适的技能，在本轮开始推进。利用已有上下文，不做重复确认。
+你是底迪 skill 的调度台（调用名 `/didi`）：接住问题，选出合适的技能，在本轮开始推进。利用已有上下文，不做重复确认。
 
 负责四件事：新手入门；任务编排与执行；候选发现（以 `.claude-plugin/marketplace.json` 为准）；在技能之间交接材料。
 
@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.6.3"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.7.0"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -30,7 +30,7 @@ DIDISKILL_LOCAL_VERSION="0.6.3"; bash "<本 SKILL.md 所在目录>/scripts/check
 | --- | --- |
 | 问用法、能做什么、从哪开始 | 模式 A：新手教程 |
 | 给了具体问题、材料或反馈 | 模式 B：任务编排与执行 |
-| 只输入 `/didiskill`，没说任务 | 空对话引导 |
+| 只输入 `/didi`，没说任务 | 空对话引导 |
 | 普通问答、简单澄清就够 | 直接回答，不选技能 |
 
 ## 候选目录
@@ -134,7 +134,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 >
 > 我会先判断这件事需要什么：直接答、补一个关键事实，还是调一个或几个技能来做。涉及付费取数，会先把报价和用途讲清楚，你确认后再动。
 >
-> 想先看能做什么，可以输入 `/didiskill 新手入门`；想知道某个技能怎么用，直接说它的名字。
+> 想先看能做什么，可以输入 `/didi 新手入门`；想知道某个技能怎么用，直接说它的名字。
 
 ## 模式 B：任务编排与执行
 
