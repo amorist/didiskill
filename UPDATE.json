@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
-  "notice": "新增 douyin-open-cli（抖音开放 CLI 安装与调用）和 photo-poem-blank（照片填空诗视频）两个技能",
+  "version": "0.2.0",
+  "notice": "新增 didiskill 调度台：按问题选技能、拆步骤、在技能之间交接，并守住报价授权与个人信息边界",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

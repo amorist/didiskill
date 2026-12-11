@@ -48,15 +48,20 @@
 | `social.douyin.xingtu_creator_rankings.list` | 星图榜单 | `industry` + `ranking_type` + `time_window` | ≈¥0.004/次 |
 | `social.douyin.xingtu_rate_card.detail` | 星图报价明细 | `douyin_id`（抖音号，不是 secUid） | ≈¥0.004/次 |
 | `social.douyin.xingtu_creator_analytics.detail` | 星图达人分析 | `douyin_id` | ≈¥0.004/次 |
+| `social.douyin.xingtu_conversion_ability.list` | 星图转化能力 | `douyin_id` | ≈¥0.004/次 |
+| `social.douyin.xingtu_video_performance.list` | 星图视频表现 | `douyin_id` | ≈¥0.004/次 |
 | `social.xiaohongshu.search_users.search` | 用户搜索（找博主） | `keyword`（`follower_range` / `user_type`） | ≈¥0.037/页 |
 | `social.xiaohongshu.profile.detail` | 小红书账号资料 | `user_id` | ≈¥0.037/次 |
 | `social.xiaohongshu.user_posts.list` | 账号笔记列表 | `user_id` | ≈¥0.037/页 |
-| `social.douyin.user_posts.list` | 账号作品列表 | `user_id`（`since` / `until` 可选） | ≈¥0.004/页 |
+| `social.douyin.user_posts.list` | 账号作品列表 | `user_id`（`since` / `until` 可选，翻页不按 `since` 过滤） | ≈¥0.004/页 |
+| `social.douyin.posts_batch.list` | 多作品一次补数 | `urls`（最多 20 条，按个计费） | ≈¥0.004/条 |
+| `social.douyin.post_history.list` | 单条作品的赞 / 评 / 享历史快照 | `url`（视频 ID 或链接，不收短链） | ≈¥0.005/次 |
 | `social.bilibili.profile.detail` | UP 主资料 | `user_id`（数字 mid） | ≈¥0.004/次 |
 | `social.bilibili.user_posts.list` | UP 主作品列表 | `user_id` | ≈¥0.004/页 |
 | `social.kuaishou.user_posts.list` | 快手作品列表 | `user_id` | ≈¥0.004/页 |
 | `social.youtube.profile.detail` | 频道资料 | `url`（频道 URL） | ≈¥0.004/次 |
-| `social.youtube.user_posts.list` | 频道视频列表 | `url`（频道 URL） | ≈¥0.004/10 条 |
+| `social.youtube.user_posts.list` | 频道视频列表（不翻页，单次最多 50） | `url`（频道 URL，`since` / `sort` 可选） | ≈¥0.004/10 条 |
+| `social.youtube.shorts.list` | 频道 Shorts | `username`（handle，可带 @） | ≈¥0.004/10 条 |
 | `social.instagram.profile.detail` | IG 账号资料 | `username` | ≈¥0.004/次 |
 | `social.instagram.user_posts.list` | IG 帖子列表（异步） | `username` | ≈¥0.004/30 条 |
 | `social.wechat_oa.account_search.search` | 公众号搜索 | `keyword` | ≈¥0.1/20 个 |
@@ -69,7 +74,7 @@
 
 | 能力 id | 用途 | 必填参数 | 量级 |
 | --- | --- | --- | --- |
-| `social.douyin.product_search.search` | 抖音商品搜索 | `keyword` | ≈¥0.05/次 |
+| `social.douyin.product_search.search` | 抖音商品搜索（只出第 1 页，一页 30 条） | `keyword` | ≈¥0.05/次 |
 | `social.douyin.product_detail.detail` | 抖音商品详情 | `product_id`（从搜索结果取） | ≈¥0.05/次 |
 | `social.douyin.live_product_search.search` | 直播挂车商品（每次最多 3 条） | `keyword` | ≈¥0.004/次 |
 | `social.tiktok.shop_search.search` | TikTok Shop 商品 | `keyword`（`country`） | ≈¥0.004/10 条 |

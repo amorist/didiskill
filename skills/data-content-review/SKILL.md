@@ -25,15 +25,19 @@ description: 发布后复盘 —— 把自己号在各平台的公开作品与�
 
 ## 取数
 
+### 0. 基线（别单独为一件事多打一次）
+
+粉丝数、作品数大多**随作品行一起回来**（`author_follower_count`、`follower_count`）。先看行里有没有，够用就别再调账号资料；确实缺，才补一次 profile。基线只用来看"这个体量下多少互动算正常"，不要拿它当结论。
+
 ### 1. 作品列表（主表）
 
-- 抖音：`social.douyin.user_posts.list`，`params: { user_id, since, until }`（`YYYY-MM-DD`，北京时间；一页约 20 条，最多 100）。
-- 小红书：`social.xiaohongshu.user_posts.list`，`params: { user_id }`。
-- B 站：`social.bilibili.user_posts.list`，`params: { user_id }`（`mid`）。
+- 抖音：`social.douyin.user_posts.list`，`params: { user_id, since, until }`（`YYYY-MM-DD`，北京时间；每页约 20 条，最新优先）。**翻页不按 `since` 过滤** —— 第二页起要自己按 `posted_at` 筛掉窗口外的。
+- 小红书：`social.xiaohongshu.user_posts.list`，`params: { user_id }`（每页 20 条）。
+- B 站：`social.bilibili.user_posts.list`，`params: { user_id }`（`mid`，每页 20，最多 50）。
 - 快手：`social.kuaishou.user_posts.list`，`params: { user_id }`。
-- YouTube：`social.youtube.user_posts.list`，`params: { url }`（频道 URL）；Shorts 要另走 shorts。
+- YouTube：`social.youtube.user_posts.list`，`params: { url }`（频道 URL，`since` / `sort` 可选）。它**不翻页**，单次默认 10、最多 50 条，要看更早的用 `since` 收窗；Shorts 走 `social.youtube.shorts.list`，参数是 `username`（频道 handle，可带 @，**不收** `/channel/UC…` URL）。
 - Instagram：`social.instagram.user_posts.list`，`params: { username }` —— **它是异步的**，会回 `jobId`，用 `data_wait_job` 等它跑完再取行。
-- 公众号：`social.wechat_oa.account_articles.list`，`params: { account }`（一页约 30 篇）；只想看今天发了什么用 `social.wechat_oa.account_today_articles.list`。
+- 公众号：`social.wechat_oa.account_articles.list`，`params: { account }`（一页 10 次群发，一次群发可能几篇）；只想看今天发了什么用 `social.wechat_oa.account_today_articles.list`。`account` 传全名只认唯一精确匹配，重名会 422 且不扣费 —— 这时先用 `social.wechat_oa.account_search.search` 拿 `gh_` 原始 ID。
 
 **只取需要的那一页**：复盘看趋势，30–50 条足够；要拉满一年再考虑逐页翻。
 
@@ -41,9 +45,11 @@ description: 发布后复盘 —— 把自己号在各平台的公开作品与�
 
 列表行的指标常常只有赞 / 评 / 藏。要判断"这条为什么好"，挑 top 3 与 bottom 3 各补一次：
 
-- 公众号：`social.wechat_oa.article_metrics.detail`，`params: { url }` —— 阅读、在看、点赞分开给。
+- 抖音 · 批量：`social.douyin.posts_batch.list`，`params: { urls }`（最多 20 条，按个计费）—— top/bottom 六条一次拿完，行里带 `input` 用来对回你传的那条。
+- 抖音 · 走势：`social.douyin.post_history.list`，`params: { url }`（只收视频 ID 或视频链接，**不收短链**）—— 赞 / 评 / 享的历史快照，能分清"发布即爆"和"慢慢爬上来"。
+- 抖音 · 单条：`social.douyin.video.detail`（`{ url }`）—— 文案、时长、音乐。
 - 小红书：`social.xiaohongshu.note.detail`（`{ url }`）—— 正文、话题、收藏。
-- 抖音：`social.douyin.video.detail`（`{ url }`）—— 文案、时长、音乐。
+- 公众号：`social.wechat_oa.article_metrics.detail`，`params: { url }` —— 阅读、在看、点赞分开给。
 
 补的是"解释"，不是"更多数字"：一条视频为什么爆，答案通常在开头三秒和话题，不在第四个指标。
 
@@ -55,7 +61,9 @@ description: 发布后复盘 —— 把自己号在各平台的公开作品与�
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 - 互动率 = (赞 + 藏 + 评 + 转) ÷ 曝光；曝光缺失时**不要拿粉丝数硬除**，写「不可比」。
+- 各平台回的指标并不齐：抖音 / 快手 / B 站 / YouTube 带播放，小红书只有赞藏评转没有曝光，公众号要单篇 `article_metrics` 才有阅读 —— 这正是"跨平台不比绝对值"的原因。
 - `metrics` 为 `null` = 该平台不公开这一项，不是 0。
+- **涨粉**要两次快照才算得出来：这个窗口开始时存一次粉丝数，结束时再存一次；只查一次时这一列留空，别用"总粉丝"顶替。
 - 跨平台不要直接比绝对值：公众号的"阅读"、抖音的"播放"、小红书的"曝光"口径不同。跨平台只比**自己的相对位置**（本条在本平台内排第几）。
 
 ## 判断
@@ -67,6 +75,8 @@ description: 发布后复盘 —— 把自己号在各平台的公开作品与�
 3. **一次只改一个变量**。下轮建议最多三条，每条对应一个可替换的动作（封面换法、开头句式、选题来源），不要写"提升内容质量"。
 
 样本少于 6 条时只做描述（这条是什么、数据多少），不做趋势判断 —— 样本太小，任何"规律"都可能是巧合。
+
+复盘回答的是"我这一轮哪里有效"，再往下走两条路：**下一批写什么**（评论里的真实提问 → `data-audience-mining`）、**为什么别人同题能火**（拆一条对标 → `data-viral-teardown`）。
 
 ## 输出
 
@@ -82,4 +92,4 @@ description: 发布后复盘 —— 把自己号在各平台的公开作品与�
 - 只读公开数据；不登录创作者后台、不导出后台报表、不碰私信与粉丝名单。
 - 不把播放量当唯一标准：涨粉、收藏、评论里的真实提问，往往比播放更能指导下一轮。
 - 数据留痕：表里保留抓取日期；同一个窗口两次复盘数字不一致时，先查口径而不是改结论。
-- 花费：一个号一页作品约 ¥0.004（抖音 / B 站 / 快手）到 ¥0.05（公众号），补 6 篇单篇再加约 ¥0.1–0.3。
+- 花费：一个号一页作品约 ¥0.004（抖音 / B 站 / 快手 / YouTube）到 ¥0.05（公众号 / 小红书），补 6 篇单篇再加约 ¥0.02–0.2；`post_history` 约 ¥0.005/条，先只给最想解释的那一两条用。
