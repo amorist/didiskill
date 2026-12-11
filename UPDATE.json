@@ -1,5 +1,5 @@
 {
-  "version": "0.6.1",
-  "notice": "移除能力速查里的企业涉诉、企业失信、企业联系人、人企关系四条企业尽调读数",
+  "version": "0.6.2",
+  "notice": "移除能力速查的核验族（个人司法与信用、婚姻、社保评估、运营商要素、名下车辆），身份核验类读数不再列入范围",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

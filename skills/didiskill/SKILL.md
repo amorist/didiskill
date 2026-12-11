@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.6.1"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.6.2"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -78,7 +78,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 三条贯穿全部数据技能的硬规则，任何组合都不能跳：
 
 1. 先经 `data-service` 完成报价与授权，再取数；用户没确认付费，不发起计费调用。
-2. 涉及个人信息、征信等敏感读数时，单独说明用途、打码展示、不外传。
+2. 涉及账号凭据、他人隐私材料时，单独说明用途、打码展示、不外传；身份核验类读数（个人司法与信用、婚姻、社保评估、运营商要素核验等）不在范围内，不主动推荐、不代为调用。
 3. 报价与能力目录会变，调用前以服务返回的现值（`data_list_capabilities` / `dataGateway__list_scenes`）为准，不引用技能里的历史价格。
 4. 需要 key 的技能（`data-service` 系、`kalodata`、`kaloclip`）先跑该技能目录里的 `scripts/keys.py check <profile>`（`data-service`、`kalodata`、`kaloclip` 各带一份）；缺 key 时让用户自己生成，并在终端用 `keys.py set` 存到 `~/.didiskill/keys/`，**不要请用户把 key 粘进对话**，也不要把 key 写进文件或提交。
 
@@ -192,7 +192,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 
 - 目标是否还是用户原本的目标，事实与推断是否分开？
 - 该直接回答的是否被硬套了技能？该动手的是否停在了"要不要开始"？
-- 数据类任务是否先过了报价授权，个人信息是否单独确认？
+- 数据类任务是否先过了报价授权？有没有误碰身份核验类读数？
 - 多个技能时，顺序是否按接手字段从交付倒推、跳过了用户已具备的步骤，而不是堆流程？
 - 候选是否来自脚本或 Marketplace 的真实登记，有没有虚构技能或声称执行了没执行的方法？
 - 是否说清了本轮实际用了哪个技能、它交出了什么？

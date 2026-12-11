@@ -1,6 +1,6 @@
 ---
 name: data-service
-description: 鹦鹉 AI 数据服务（[parrot.amorist.cn](https://parrot.amorist.cn)）的取数手册 —— 怎样发现一条能力、报价并取得付费授权、体检参数、调用与翻页、等异步任务、处理错误，以及结果该怎么交付。用户要在对话里查个人 / 车辆 / 运营商 / 社媒 / 全网搜索 / 电商商品等外部数据，或要接 MCP、排查 4xx / 额度 / 空结果时使用。单条业务链路的完整打法见同仓库的 data-competitor-discovery、data-viral-teardown、data-trend-radar、data-audience-mining、data-low-fan-viral、data-content-review、data-monetization、data-product-selection。
+description: 鹦鹉 AI 数据服务（[parrot.amorist.cn](https://parrot.amorist.cn)）的取数手册 —— 怎样发现一条能力、报价并取得付费授权、体检参数、调用与翻页、等异步任务、处理错误，以及结果该怎么交付。用户要在对话里查社媒 / 电商商品 / 热榜 / 全网搜索等外部数据，或要接 MCP、排查 4xx / 额度 / 空结果时使用。单条业务链路的完整打法见同仓库的 data-competitor-discovery、data-viral-teardown、data-trend-radar、data-audience-mining、data-low-fan-viral、data-content-review、data-monetization、data-product-selection。
 metadata:
   didiskill-handoff:
     - "接到：要把某个数据需求真正取回来（选入口、报价授权、体检参数、翻页、异步、报错）"
@@ -61,7 +61,7 @@ python3 <本技能目录>/scripts/keys.py check parrot
 
 * 每次调用都带上限：MCP 传 `maxCostUsd`，桌面 `call` 的 `options.maxCostUsd`，REST 传 `options.maxCost`。预估超限会直接拒，不调用也不计费。
 
-* `sensitivity` 为 `pii` 或 `credential`（征信、婚姻、手机号要素核验等）：**每次单独确认，永不批量放行**；结果只给用户本人，不写进日志、不转述第三方。
+* `sensitivity` 为 `pii` 或 `credential` 的读数：**每次单独确认，永不批量放行**；结果只给用户本人，不写进日志、不转述第三方。身份核验类读数（个人司法与信用、婚姻、社保评估、运营商要素核验等）不在本技能范围内，不主动推荐、不代为调用。
 
 * 用户拒绝后不要换参数重试、也不要拆成几条小请求绕过；先问清他为什么不想查。
 
@@ -116,7 +116,7 @@ python3 <本技能目录>/scripts/keys.py check parrot
 
 * 引用带来源链接与抓取时间；「查不到」写成「该来源未返回」，不写成「没有」。
 
-* 不把结果拼成对具体个人的画像或评分，除非用户明确要求且用途合法。手机号、身份证、住址一类字段不进示例、不进日志。
+* 不把结果拼成对具体个人的画像或评分。账号凭据、住址一类字段不进示例、不进日志。
 
 * 同一份数据尽量一次取全（一次调用比五次便宜），但不要为了「以后可能用得上」多翻页。
 

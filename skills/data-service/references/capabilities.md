@@ -140,25 +140,7 @@
 | `search.deep` | 深度搜索（带正文） | `full=true` 取全文 |
 | `search.crosscheck` | 多机制交叉验证 | ≈¥0.02/次，要"这个说法靠不靠得住"时用 |
 
-## 核验族（逐条付费、多含个人信息）
+## 不在本速查范围
 
-这一族全部是 **`pii` / `credential` 敏感级**：每次调用单独确认，不批量放行，结果不外传。
+身份核验类读数（个人司法与信用、婚姻、社保评估、运营商要素核验、名下车辆等）不在本仓库技能范围内，这里不列 id、不给示例、不做流程建议；若服务目录里能看到，也不要主动推荐或代为调用。
 
-| 能力 id | 用途 | 必填参数 | 量级 |
-| --- | --- | --- | --- |
-| `legal.personal.dishonest.search` | 个人失信 | `id`（身份证号）+ `name` | ≈¥0.33/条 |
-| `legal.personal.litigation.search` | 个人涉诉 | `id`（身份证号）+ `name` | ≈¥0.5/条 |
-| `legal.personal.labor-arbitration.query` | 劳动仲裁 | `id` + `name` | ≈¥2.5/条 |
-| `logistics.credit.negative.query` | 个人不良信息 | `id` + `name` | ≈¥0.8/条 |
-| `gov.marriage.single.query` | 个人婚姻状态 | `id_card` + `name` | ≈¥0.6/条 |
-| `finance.social-capacity.evaluate` | 社保经济能力评估 | `name` + `idCard` + `phone` | ≈¥3.5/条 |
-| `telecom.identity.two-element.verify` | 运营商二要素（姓名 + 手机） | `name` + `mobile` | ≈¥0.2/条 |
-| `telecom.identity.three-element.verify` | 运营商三要素 | `mobile` + `idNum` + `name` | ≈¥0.2/条 |
-| `vehicle.identity.vin.query` | 车牌查 VIN | `plateNumber`（`plateType` 可选） | ≈¥1/条 |
-| `vehicle.info.five.query` | 车辆五项信息 | `license`（车牌或车架号） | ≈¥1.3/条 |
-| `vehicle.record.transfer.query` | 过户记录（详版） | `vin` | ≈¥3.6/条 |
-| `vehicle.asset.estimate.query` | 车辆估值 | `carNumber` / `vin` / `cardNo` 三者至少一个 | ≈¥2/条 |
-| `vehicle.asset.total-value.query` | 名下车辆总价值 | `idCard` | ≈¥2.9/条 |
-| `vehicle.owner.plate.query` | 名下车辆车牌 | `id_card` | ≈¥1.6/条 |
-
-> 身份证号一律**先本地哈希再传**（部分能力要的就是含 X 大写的 MD5），不要把明文身份证写进对话、日志或示例。
