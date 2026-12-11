@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.4.0"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.4.1"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -45,22 +45,34 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 - 脚本读不到时，退回读 `.claude-plugin/marketplace.json`，再读对应技能的 `SKILL.md` frontmatter；仍无法发现时说明能力发现受阻。
 - 下表的「接到什么 / 交出什么」是速查，**以交接字段和技能正文为准**；两者不一致时按正文调整安排，并指出不一致。
 
+**通用**（3）
+
 | 技能 | 接到什么 | 交出什么 | 不承担 |
 | --- | --- | --- | --- |
 | `data-service` | 要调鹦鹉 AI 数据服务：选入口、报价、调参、翻页、异步、报错、交付格式 | 可执行的取数动作与规范输出 | 具体业务结论；它只保证"取到、取对、交付对" |
+| `data-enterprise-due-diligence` | "这家公司靠不靠谱""合作前摸个底" | 涉诉 / 失信 / 联系人 / 关联四条读数 + 带来源的风险摘要 | 替用户下"能不能合作"的判断 |
+| `douyin-open-cli` | 安装 / 升级 / 扫码登录 / 排查抖音开放 CLI | 装好的 CLI 与登录态、可用的命令结果 | 替用户确认授权；写操作必须用户点头 |
+
+**内容**（8）
+
+| 技能 | 接到什么 | 交出什么 | 不承担 |
+| --- | --- | --- | --- |
 | `data-competitor-discovery` | "找几个对标账号""这个赛道谁做得最好" | 圈定候选 + 打分排序的可跟进清单 | 代写对标账号的内容 |
 | `data-viral-teardown` | 一条作品链接，"为什么火""照着写一条" | 选题、钩子、结构、互动点的拆解卡与骨架 | 直接产出成品脚本；只给可复用骨架 |
 | `data-trend-radar` | "这个热点还能不能跟""下周做什么选题" | 做 / 等 / 不做的结论、时间窗、切入角度 | 承诺流量结果 |
 | `data-audience-mining` | "大家在关心什么""下一批选题从哪来" | 去噪聚类后的需求表与选题库 | 代替用户做内容定位 |
 | `data-low-fan-viral` | "找低粉爆款""小号怎么起量的" | 按平台的低粉作品表（原生榜 / 直出 / 补作者资料三种口径分开写） | 伪造"低粉爆款"接口；没有这一档的平台直接说明不支持 |
-| `data-enterprise-due-diligence` | "这家公司靠不靠谱""合作前摸个底" | 涉诉 / 失信 / 联系人 / 关联四条读数 + 带来源的风险摘要 | 替用户下"能不能合作"的判断 |
 | `data-content-review` | "复盘这个月""哪条数据最好""为什么这条没起来" | 可比作品表 + 有效选题与形式 + 下轮调整 | 只看公开数据，不碰后台，也不修内容本身 |
-| `data-monetization` | "我该报多少钱""带什么货""选品怎么选" | 同量级报价中位数、候选品、内容角度 | 保证成交或收益 |
-| `data-product-selection` | "选品""这个品能不能做" | 候选品清单 + 毛利估算（四格判断） | 没有平台读数支撑的推荐 |
-| `kalodata` | 查 TikTok Shop 商品/店铺/达人/视频/直播/类目数据 | 榜单与趋势数据（需要 KaloData key） | 非 TikTok 平台；没 key 时估算数据 |
 | `kaloclip` | 商品链接或图片要做视频，或要拆解一条短视频 | 脚本、分镜、成片（按 credits 计）或逐镜拆解 | 未确认就消耗 credits；代替用户发布 |
-| `douyin-open-cli` | 安装 / 升级 / 扫码登录 / 排查抖音开放 CLI | 装好的 CLI 与登录态、可用的命令结果 | 替用户确认授权；写操作必须用户点头 |
 | `photo-poem-blank` | 一张照片要做成填空小诗视频 | 1080×1440 竖版视频、封面、成品静帧 | 编造照片里没有的细节 |
+
+**电商**（3）
+
+| 技能 | 接到什么 | 交出什么 | 不承担 |
+| --- | --- | --- | --- |
+| `data-product-selection` | "选品""这个品能不能做" | 候选品清单 + 毛利估算（四格判断） | 没有平台读数支撑的推荐 |
+| `data-monetization` | "我该报多少钱""带什么货""选品怎么选" | 同量级报价中位数、候选品、内容角度 | 保证成交或收益 |
+| `kalodata` | 查 TikTok Shop 商品/店铺/达人/视频/直播/类目数据 | 榜单与趋势数据（需要 KaloData key） | 非 TikTok 平台；没 key 时估算数据 |
 
 三条贯穿全部数据技能的硬规则，任何组合都不能跳：
 
@@ -68,6 +80,46 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 2. 涉及个人信息、企业风险、司法类读数时，单独说明用途、打码展示、不外传。
 3. 报价与能力目录会变，调用前以服务返回的现值（`data_list_capabilities` / `dataGateway__list_scenes`）为准，不引用技能里的历史价格。
 4. 需要 key 的技能（`data-service` 系、`kalodata`、`kaloclip`）先跑技能自带的 `scripts/keys.py check <profile>`；缺 key 时让用户自己生成，并在终端用 `keys.py set` 存到 `~/.didiskill/keys/`，**不要请用户把 key 粘进对话**，也不要把 key 写进文件或提交。
+
+## 场景链路
+
+链路是**按场景预排的顺序 + 每步交接物 + 必须停下问的点**，不是流水线：用户已具备某一步的状态就跳过，最多四步，超过四步就把任务拆成两轮，先交前面能闭环的那部分。
+
+**1. 新号冷启动（定内容方向）** —— "新号不知道发什么""这个赛道能不能做"
+`data-competitor-discovery` 圈 3–5 个对标 → `data-viral-teardown` 拆其中最稳的两条 → `data-low-fan-viral` 确认同量级小号也吃到过这套骨架 → 交可发清单 + 骨架
+停：赛道或受众不清先问；该平台没有低粉档就直接说明，不拿全量爆款冒充。
+
+**2. 跟热点 / 定选题** —— "这个热点还能不能跟""下周做什么"
+`data-trend-radar` 出做 / 等 / 不做和时间窗 → `data-audience-mining` 挖评论里的真实需求 → `data-viral-teardown` 拆同题已有爆款拿骨架
+停：窗口已过就别硬做，直接给"等下一个"的替代选题与触发条件。
+
+**3. 增长停滞复盘** —— "数据不动了""为什么这条没起来"
+`data-content-review` 建自己的可比作品表 → `data-competitor-discovery` 看同赛道谁在涨 → `data-viral-teardown` 拆对手最近的爆款 → `data-audience-mining` 找还没被覆盖的需求
+停：需要后台数据而用户只给了公开数据时，明说结论偏差范围，不补造指标。
+
+**4. TikTok 选品** —— "美国站最近什么在起量""这个品能不能做"
+`kalodata` 查榜单与趋势 → `data-product-selection` 判需求 / 竞争 / 供给 / 可拍性四格 → `data-monetization` 定报价与佣金口径
+停：先 `keys.py check kalodata`；credits 消耗与付费取数都要用户点头。
+
+**5. 选品到成片** —— "这个品给我出一条视频"
+`kalodata` 验需求 → `kaloclip` 出脚本 → 分镜 → 成片
+停：动手前报 credits 估算；成片只交付文件，不代发。
+
+**6. 爆款复刻** —— "这条火了，我想照着做"
+`data-viral-teardown` 出骨架 → `kaloclip` 按骨架出脚本与成片；纯照片形式改走 `photo-poem-blank`
+停：一句版权与照搬风险提示，不复刻具体画面与文案。
+
+**7. 合作前摸底** —— "这家公司能不能合作"
+`data-enterprise-due-diligence` 四条读数 → 需要舆论面时 `data-service` 补一条声量查询
+停：个人信息打码、单独说明用途；只给风险摘要，不给"能不能合作"的结论。
+
+**8. 单点取数** —— "帮我查个数"
+`data-service` 直跑：报价 → 取数 → 按统一格式交付，不套业务结论。
+
+**9. 装工具** —— "把抖音 CLI 装好"
+`douyin-open-cli` 单跑：装 → 扫码登录 → 给可用命令；写操作先 `--dry-run`。
+
+挑链路时先看用户手上已有什么（已有对标账号就跳过第 1 步），再看终点要什么（只要数据就不要接创作技能）。链路里出现两种合理解法、结果性质不同时说明取舍让用户选。
 
 ## 模式 A：新手教程
 
@@ -105,14 +157,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 
 候选中没有合适方法时承认缺口，不把相邻技能包装成缺失能力。
 
-组合的常见形态：
-
-- **选品 → 报价**：`data-trend-radar` 定时机 → `data-monetization` 定报价与候选品。
-- **找号 → 拆号**：`data-competitor-discovery` 圈出对标 → `data-viral-teardown` 拆其中一条为什么有效。
-- **低粉起量 → 拆解**：`data-low-fan-viral` 按平台捞小号爆款 → 挑一条最像"能复制"的交给 `data-viral-teardown`。
-- **取评论 → 复盘**：`data-audience-mining` 挖需求 → `data-content-review` 对回自己的作品表现。
-- **查企业**：`data-enterprise-due-diligence` 单跑即可，涉及个人信息时按硬规则先确认。
-- **TikTok 选品 → 出视频**：`kalodata` 查榜单与趋势 → `data-product-selection` 判四格 → `kaloclip` 出脚本与成片（付费前先确认 credits）。
+组合形态按上面「场景链路」挑一条，再按用户已有状态删步骤；没有匹配链路时，仍用下面的倒推法自己排。
 
 同一目标出现两种合理解法、且结果性质不同时，说明取舍让用户选，不替用户决定。每多一个技能，说明它补上哪个缺口。
 

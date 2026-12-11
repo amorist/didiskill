@@ -7,7 +7,8 @@
     python3 skills/didiskill/scripts/list-skills.py --strict   # 缺接手字段时返回 1
 
 权威源是仓库根的 .claude-plugin/marketplace.json：只有 source 指向
-./skills/<名字> 的条目进入候选，调度台自身（source 为 ./）不在候选内。
+./skills/<名字> 的条目进入候选（兼容旧的三层 ./skills/<类>/<名字>），
+调度台自身（source 为 ./）不在候选内。
 """
 
 import json
@@ -74,8 +75,9 @@ def main() -> int:
         if not m:
             continue
         name = m.group(1)
-        matches = list((root / "skills").glob(f"*/{name}/SKILL.md"))
-        skill_md = matches[0] if matches else (root / "skills" / name / "SKILL.md")
+        flat = root / "skills" / name / "SKILL.md"
+        matches = [flat] if flat.exists() else list((root / "skills").glob(f"*/{name}/SKILL.md"))
+        skill_md = matches[0] if matches else flat
         problems = []
         fm = {}
         if not skill_md.exists():

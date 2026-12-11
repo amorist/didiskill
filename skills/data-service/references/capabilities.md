@@ -86,7 +86,7 @@
 | `commerce.taobao.search` | 淘宝 / 天猫搜索（**带价格、排序或 `tmall_only` 时不能翻页**） | `keyword` | ≈¥0.09/20 条 |
 | `commerce.taobao.list` | 淘宝详情 / 评价 / 问大家（同一入口按 `page` 与模式切） | `url`（商品 ID 或链接） | 按档 |
 | `commerce.jd.search` | 京东搜索（**销量基本为空，别当 0**；按 5 条计费） | `keyword` | ≈¥0.017/5 条 |
-| `commerce.jd.product_price.detail` | 京东到手价 | `item_id` | ≈¥0.04/次 |
+| `commerce.jd.product_price.detail` | 京东到手价 | `item_id` | ≈¥0.037/次 |
 | `commerce.alibaba1688.search` | 1688 找货源（`min_order_quantity`、`repurchase_rate`、`supports_dropship`） | `keyword` | ≈¥0.019/20 条 |
 | `commerce.alibaba1688.image_search.search` | 1688 图搜同款 | `image_url` | ≈¥0.037/5 条 |
 | `commerce.amazon.list` | Amazon 类目畅销榜（`keyword` 传榜页 URL 或类目短名） | `keyword` | ≈¥0.009/20 条 |

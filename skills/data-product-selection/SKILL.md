@@ -79,7 +79,7 @@ metadata:
 
 ### 淘宝 / 京东
 
-- 淘宝：`commerce.taobao.search`（≈¥0.09/20，全目录最贵的一档）。**带价格区间、排序或 `tmall_only` 时不能翻页**（`page>1` 直接拒），要翻页只能用纯关键词；`sold_text` 保留原始约数。
+- 淘宝：`commerce.taobao.search`（≈¥0.09/20，比抖音贵近 20 倍）。**带价格区间、排序或 `tmall_only` 时不能翻页**（`page>1` 直接拒），要翻页只能用纯关键词；`sold_text` 保留原始约数。
 - 淘宝详情走 `commerce.taobao.list`（`url` 或商品 ID，详情 / 评价 / 问大家同一个入口，按 `page` 切）。
 - 京东：`commerce.jd.search`（≈¥0.017，每页默认 5 条、最多 30，按 5 条计费）。**销量字段基本为空，不要当 0**；用 `review_count`、`good_rate`、`promotion` 判断。到手价与规格价差看 `commerce.jd.product_price.detail`，问大家看 `commerce.jd.questions.list`。
 

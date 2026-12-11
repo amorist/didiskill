@@ -50,6 +50,8 @@ metadata:
 
 ## B. 选品
 
+> 选品的完整打法（13 个平台的能力矩阵、四格判据、毛利估算、跨平台不混算）见 `data-product-selection`，进入时先问平台。这一节只留做报价时顺手要用的两条。
+
 ### 抖音
 
 - `social.douyin.product_search.search`，`params: { keyword }` —— 抖音商城商品，≈¥0.05/次，一页最多 30 条。**目前只出第 1 页**：第 2–17 页会回 503（`later_pages_unavailable`，不扣费，重发也一样），所以关键词要一次选准，靠换词而不是靠翻页。

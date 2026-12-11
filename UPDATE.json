@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
-  "notice": "技能按内容 / 电商 / 通用三类分目录；新增 kalodata、kaloclip、data-product-selection；新增 key 检查与保存机制（keys.py）",
+  "version": "0.4.1",
+  "notice": "目录改回平铺，分类写进 README 与插件 category；调度台新增 9 条场景链路",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

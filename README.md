@@ -1,12 +1,12 @@
 # didiskill（底迪 skill）
 
-三类事，一类一组技能，目录也按 `skills/content`、`skills/ecommerce`、`skills/general` 分开：
+一堆 Agent 技能，按「内容 / 电商 / 通用」三组来用，目录本身是平铺的，分类只体现在这里的表格和插件清单的 `category` 字段里。
 
 - **内容**（8 个）：选题、对标、拆解、趋势、评论、低粉起量、复盘，另有 AI 短视频和照片小诗视频。
 - **电商**（3 个）：选品、报价与选品口径、TikTok Shop 数据查询。
 - **通用**（3 个）：取数底座、企业尽调、抖音开放 CLI。
 
-数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和个人信息这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`。
+数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和个人信息这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`——它内置了 9 条常见场景链路。
 
 每个技能是一个独立文件夹，里面一份 `SKILL.md`。放进支持 Agent Skills 的客户端即可被自动发现。
 
@@ -16,33 +16,51 @@
 
 | 技能 | 用途 | 什么时候用 |
 | --- | --- | --- |
-| [didiskill](skills/didiskill/SKILL.md) | 调度台：判断该直接回答还是调技能，安排先后与交接 | 不知道用哪个 / 第一次用 / 要组合多个技能 |
-| [data-service](skills/general/data-service/SKILL.md) | 取数底座：入口选择、报价与授权、参数体检、翻页、异步、错误处理、交付规范 | 要接 MCP / 排查 4xx / 额度 / 空结果 |
-| [data-enterprise-due-diligence](skills/general/data-enterprise-due-diligence/SKILL.md) | 企业涉诉 / 失信 / 联系人 / 关联四条读数，产出带来源的风险摘要 | "查一下这家公司靠不靠谱" |
-| [douyin-open-cli](skills/general/douyin-open-cli/SKILL.md) | 抖音开放 CLI 的安装、扫码登录、命令探查、写入前预览与自动升级 | "装一下抖音 CLI"" 升级 douyin-open-cli " |
+| [didiskill](skills/didiskill/SKILL.md) | 调度台：判断该直接回答还是调技能，按场景链路排顺序与交接 | 不知道用哪个 / 第一次用 / 要组合多个技能 |
+| [data-service](skills/data-service/SKILL.md) | 取数底座：入口选择、报价与授权、参数体检、翻页、异步、错误处理、交付规范 | 要接 MCP / 排查 4xx / 额度 / 空结果 |
+| [data-enterprise-due-diligence](skills/data-enterprise-due-diligence/SKILL.md) | 企业涉诉 / 失信 / 联系人 / 关联四条读数，产出带来源的风险摘要 | "查一下这家公司靠不靠谱" |
+| [douyin-open-cli](skills/douyin-open-cli/SKILL.md) | 抖音开放 CLI 的安装、扫码登录、命令探查、写入前预览与自动升级 | "装一下抖音 CLI"" 升级 douyin-open-cli " |
 
 ### 内容
 
 | 技能 | 用途 | 什么时候用 |
 | --- | --- | --- |
-| [data-competitor-discovery](skills/content/data-competitor-discovery/SKILL.md) | 按赛道圈对标账号，再用同类对标、涨粉趋势、画像打分筛号 | "找几个对标账号"" 这个赛道谁做得最好 " |
-| [data-viral-teardown](skills/content/data-viral-teardown/SKILL.md) | 把一条爆款拆成选题、钩子、结构、互动点与可复用骨架 | "这条为什么火"" 帮我拆一下 " |
-| [data-trend-radar](skills/content/data-trend-radar/SKILL.md) | 多平台热榜 + 微信指数 + 新闻 / 论坛交叉验证，判断选题时机 | "这个热点还能不能跟"" 下周做什么 " |
-| [data-audience-mining](skills/content/data-audience-mining/SKILL.md) | 批量取评论、去噪、聚类，把需求变成选题库 | "大家在关心什么"" 下一批选题从哪来 " |
-| [data-low-fan-viral](skills/content/data-low-fan-viral/SKILL.md) | 按平台找低粉爆款：原生榜 / 一条直出 / 要补作者资料，逐档说清 | "找低粉爆款"" 小号怎么起量的 " |
-| [data-content-review](skills/content/data-content-review/SKILL.md) | 回采自己号的作品与互动数，建可比作品表，找出有效选题与形式 | "复盘一下这个月"" 哪条数据最好 " |
-| [kaloclip](skills/content/kaloclip/SKILL.md) | 商品链接或图片 → 脚本 → 成片，也能逐镜拆解参考视频（按 Kalo Credits 计费） | "做条带货视频"" 把这个视频拆成脚本 " |
-| [photo-poem-blank](skills/content/photo-poem-blank/SKILL.md) | 读照片 → 写小诗 → 抠局部飞进空格，输出带配乐的竖版视频与封面 | "把这张照片做成小诗视频" |
+| [data-competitor-discovery](skills/data-competitor-discovery/SKILL.md) | 按赛道圈对标账号，再用同类对标、涨粉趋势、画像打分筛号 | "找几个对标账号"" 这个赛道谁做得最好 " |
+| [data-viral-teardown](skills/data-viral-teardown/SKILL.md) | 把一条爆款拆成选题、钩子、结构、互动点与可复用骨架 | "这条为什么火"" 帮我拆一下 " |
+| [data-trend-radar](skills/data-trend-radar/SKILL.md) | 多平台热榜 + 微信指数 + 新闻 / 论坛交叉验证，判断选题时机 | "这个热点还能不能跟"" 下周做什么 " |
+| [data-audience-mining](skills/data-audience-mining/SKILL.md) | 批量取评论、去噪、聚类，把需求变成选题库 | "大家在关心什么"" 下一批选题从哪来 " |
+| [data-low-fan-viral](skills/data-low-fan-viral/SKILL.md) | 按平台找低粉爆款：原生榜 / 一条直出 / 要补作者资料，逐档说清 | "找低粉爆款"" 小号怎么起量的 " |
+| [data-content-review](skills/data-content-review/SKILL.md) | 回采自己号的作品与互动数，建可比作品表，找出有效选题与形式 | "复盘一下这个月"" 哪条数据最好 " |
+| [kaloclip](skills/kaloclip/SKILL.md) | 商品链接或图片 → 脚本 → 成片，也能逐镜拆解参考视频（按 Kalo Credits 计费） | "做条带货视频"" 把这个视频拆成脚本 " |
+| [photo-poem-blank](skills/photo-poem-blank/SKILL.md) | 读照片 → 写小诗 → 抠局部飞进空格，输出带配乐的竖版视频与封面 | "把这张照片做成小诗视频" |
 
 ### 电商
 
 | 技能 | 用途 | 什么时候用 |
 | --- | --- | --- |
-| [data-product-selection](skills/ecommerce/data-product-selection/SKILL.md) | 先定平台，再用销量、佣金、评价、复购等读数判断需求 / 竞争 / 供给 / 可拍性 | "选品"" 这个品能不能做 " |
-| [data-monetization](skills/ecommerce/data-monetization/SKILL.md) | 同量级报价中位数、可带货候选品与内容角度 | "我该报多少钱"" 带什么货 " |
-| [kalodata](skills/ecommerce/kalodata/SKILL.md) | KaloData 的 TikTok Shop 数据：商品/店铺/达人/视频/直播/类目榜单与趋势、以图搜品 | "查 TikTok 卖得最好的品"" 这个达人的 GMV " |
+| [data-product-selection](skills/data-product-selection/SKILL.md) | 先定平台，再用销量、佣金、评价、复购等读数判断需求 / 竞争 / 供给 / 可拍性 | "选品"" 这个品能不能做 " |
+| [data-monetization](skills/data-monetization/SKILL.md) | 同量级报价中位数、可带货候选品与内容角度 | "我该报多少钱"" 带什么货 " |
+| [kalodata](skills/kalodata/SKILL.md) | KaloData 的 TikTok Shop 数据：商品/店铺/达人/视频/直播/类目榜单与趋势、以图搜品 | "查 TikTok 卖得最好的品"" 这个达人的 GMV " |
 
-`data-service` 里的 [能力速查](skills/general/data-service/references/capabilities.md) 覆盖社媒、全网搜索与核验族常用的能力 id、必填参数和计价档；[接入说明](skills/general/data-service/references/access.md) 有三个入口的请求示例与错误处理表。
+`data-service` 里的 [能力速查](skills/data-service/references/capabilities.md) 覆盖社媒、全网搜索与核验族常用的能力 id、必填参数和计价档；[接入说明](skills/data-service/references/access.md) 有三个入口的请求示例与错误处理表。
+
+## 场景链路
+
+`/didiskill` 里预排了 9 条，挑一条再按你手上已有的东西删步骤：
+
+| 场景 | 链路 |
+| --- | --- |
+| 新号冷启动 | 对标发现 → 爆款拆解 → 低粉验证 |
+| 跟热点 / 定选题 | 趋势雷达 → 评论挖掘 → 爆款拆解 |
+| 增长停滞复盘 | 内容复盘 → 对标差距 → 对手骨架 → 未覆盖需求 |
+| TikTok 选品 | kalodata → 选品四格 → 报价口径 |
+| 选品到成片 | kalodata → kaloclip |
+| 爆款复刻 | 爆款拆解 → kaloclip / photo-poem-blank |
+| 合作前摸底 | 企业尽调 →（可选）声量补充 |
+| 单点取数 | data-service 直跑 |
+| 装工具 | douyin-open-cli 单跑 |
+
+每条链路都写明了每一步交出什么、在哪必须停下来问你（付费、个人信息、发布）。链路最多四步，超出就拆成两轮。
 
 ## 使用前提
 
@@ -56,12 +74,12 @@
 
 ```bash
 # 1. 先检查是否已配置（不会打印明文）
-python3 skills/general/data-service/scripts/keys.py check parrot     # 鹦鹉数据服务
-python3 skills/ecommerce/kalodata/scripts/keys.py check kalodata     # KaloData（kaloclip 通用）
+python3 skills/data-service/scripts/keys.py check parrot     # 鹦鹉数据服务
+python3 skills/kalodata/scripts/keys.py check kalodata       # KaloData（kaloclip 通用）
 
 # 2. 没有就录入，输入不回显，写到 ~/.didiskill/keys/<profile>.env（0600）
-python3 skills/general/data-service/scripts/keys.py set parrot
-python3 skills/ecommerce/kalodata/scripts/keys.py set kalodata
+python3 skills/data-service/scripts/keys.py set parrot
+python3 skills/kalodata/scripts/keys.py set kalodata
 
 # 3. 调用前在同一个 shell 里导出（文件内容不会回显）
 set -a; . ~/.didiskill/keys/kalodata.env; set +a
@@ -93,14 +111,11 @@ MCP 客户端（Claude Code、Cursor 等）：
 npx -y skills add amorist/didiskill -g --all
 ```
 
-只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录，**按分类拷，别只拷子目录里的空壳**：
+只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 14 个技能，逐类不存在子目录）：
 
 ```bash
-# Claude Code（个人级）：整类拷
-cp -R skills/content  skills/ecommerce  skills/general  ~/.claude/skills/
-
-# 只要一个技能：拷技能本身
-cp -R skills/general/data-service ~/.claude/skills/
+cp -R skills/* ~/.claude/skills/
+# 只要一个：cp -R skills/data-service ~/.claude/skills/
 ```
 
 其余业务技能都假设 `data-service` 也在同一个 skills 目录里 —— 它们只在正文里提示"先读 data-service"，不依赖代码。
@@ -146,45 +161,43 @@ didiskill/
 ├── VERSION
 ├── UPDATE.json
 ├── .claude-plugin/
-│   └── marketplace.json           # 插件市场清单，逐个技能登记
+│   └── marketplace.json           # 插件清单：逐个技能登记，category 标 content / ecommerce / general
 ├── shared/
 │   └── keys.py                    # key 检查与保存的实现，分发到三个需要 key 的技能
 └── skills/
-    ├── didiskill/                 # 调度台入口
+    ├── didiskill/                 # 调度台入口：路由 + 9 条场景链路
     │   ├── SKILL.md
     │   └── scripts/
     │       ├── list-skills.py     # 按 marketplace.json 列出候选与接手字段
     │       └── check-update.sh    # 24h 节流的版本检查，读 UPDATE.json
-    ├── content/                   # 内容
-    │   ├── data-competitor-discovery/
-    │   ├── data-viral-teardown/
-    │   ├── data-trend-radar/
-    │   ├── data-audience-mining/
-    │   ├── data-low-fan-viral/
-    │   ├── data-content-review/
-    │   ├── kaloclip/              # 自带 clip CLI 与 keys.py
-    │   └── photo-poem-blank/
-    ├── ecommerce/                 # 电商
-    │   ├── data-product-selection/
-    │   ├── data-monetization/
-    │   └── kalodata/              # 自带 kalo CLI 与 keys.py
-    └── general/                   # 通用
-        ├── data-service/
-        │   ├── SKILL.md
-        │   ├── references/        # 接入说明、能力速查
-        │   └── scripts/keys.py
-        ├── data-enterprise-due-diligence/
-        └── douyin-open-cli/
-            ├── SKILL.md
-            └── references/installation-guide.md
+    ├── data-service/              # 通用
+    │   ├── SKILL.md
+    │   ├── references/            # 接入说明、能力速查
+    │   └── scripts/keys.py
+    ├── data-enterprise-due-diligence/
+    ├── douyin-open-cli/
+    │   ├── SKILL.md
+    │   └── references/installation-guide.md
+    ├── data-competitor-discovery/ # 内容
+    ├── data-viral-teardown/
+    ├── data-trend-radar/
+    ├── data-audience-mining/
+    ├── data-low-fan-viral/
+    ├── data-content-review/
+    ├── kaloclip/                  # 自带 clip CLI 与 keys.py
+    ├── photo-poem-blank/
+    ├── data-product-selection/    # 电商
+    ├── data-monetization/
+    └── kalodata/                  # 自带 kalo CLI 与 keys.py
 ```
 
 ## 维护约定
 
-- **分类**：新技能先定归属（内容 / 电商 / 通用），放进对应目录，再在 `marketplace.json` 登记；`skills/didiskill/scripts/list-skills.py` 会自动扫到，不用改代码。
+- **分类**：不加目录层级，分类只写在两处——`marketplace.json` 每个 plugin 的 `category`（`content` / `ecommerce` / `general`）和上面三组表格；新增技能放进 `skills/<name>/` 即可被 `list-skills.py` 扫到。
 - **接手字段**：每个技能 frontmatter 写 `metadata.didiskill-handoff`（接到 / 交出 / 不交出），调度台靠它排顺序；缺了会被 `list-skills.py --strict` 标出来。
+- **场景链路**：新套路先在 `skills/didiskill/SKILL.md` 的「场景链路」里加一条，写清顺序、交接物和必须停下的点，最多四步。
 - **key**：一律走 `keys.py`，只写 `~/.didiskill/keys/*.env`；`shared/keys.py` 改动后同步三份副本。
-- **能力与价格**：技能里给的是"常用起点 + 量级"，调用前以 `data_list_capabilities` / `dataGateway__list_scenes` 的现值为准；改能力只改 `references/capabilities.md` 一处。
+- **能力与价格**：技能里给的是"常用起点 + 量级"，调用前以 `data_list_capabilities` / `dataGateway__list_scenes` 的现值为准；改能力只改 `data-service/references/capabilities.md` 一处。
 - **升级**：改完同步 `VERSION`、`UPDATE.json`、`marketplace.json` 的版本号；三者不一致时以 `VERSION` 为准。
 
 ## 许可证
