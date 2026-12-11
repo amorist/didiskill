@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""列出本仓库已登记的技能，供 didiskill 调度台发现候选。
+"""列出本仓库已登记的技能，并汇总各自的接手字段（didiskill-handoff）。
 
 用法：
-    python3 skills/didiskill/scripts/list-skills.py          # 表格
-    python3 skills/didiskill/scripts/list-skills.py --json   # 机器可读
+    python3 skills/didiskill/scripts/list-skills.py            # 文本清单
+    python3 skills/didiskill/scripts/list-skills.py --json     # 机器可读
+    python3 skills/didiskill/scripts/list-skills.py --strict   # 缺接手字段时返回 1
 
-权威源是仓库根的 .claude-plugin/marketplace.json；只有登记在案的
-source 指向 ./skills/<名字> 的条目才会进入候选，其余忽略。
-缺少 SKILL.md 或 frontmatter 名称与登记名不一致的副本会被标出。
+权威源是仓库根的 .claude-plugin/marketplace.json：只有 source 指向
+./skills/<名字> 的条目进入候选，调度台自身（source 为 ./）不在候选内。
 """
 
 import json
@@ -15,25 +15,47 @@ import re
 import sys
 from pathlib import Path
 
+HANDOFF_KEY = "didiskill-handoff"
+
 
 def repo_root() -> Path:
     return Path(__file__).resolve().parents[3]
 
 
-def read_frontmatter(path: Path) -> dict:
-    text = path.read_text(encoding="utf-8")
-    lines = text.split("\n")
+def frontmatter(path: Path) -> dict:
+    """解析 SKILL.md 的 frontmatter：name、description、metadata.didiskill-handoff。"""
+    lines = path.read_text(encoding="utf-8").split("\n")
     if not lines or lines[0].strip() != "---":
         return {}
     try:
         end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
     except StopIteration:
         return {}
-    out = {}
-    for line in lines[1:end]:
-        m = re.match(r"^(name|description):\s*(.+)$", line)
-        if m:
-            out[m.group(1)] = m.group(2).strip()
+
+    out = {"handoff": []}
+    in_meta = False
+    in_handoff = False
+    for raw in lines[1:end]:
+        line = raw.rstrip()
+        if not line.strip():
+            continue
+        if re.match(r"^(name|description):", line):
+            key, _, value = line.partition(":")
+            out[key.strip()] = value.strip()
+            in_meta = in_handoff = False
+            continue
+        if re.match(r"^metadata:\s*$", line):
+            in_meta, in_handoff = True, False
+            continue
+        if in_meta and re.match(r"^\s{2}" + HANDOFF_KEY + r":\s*$", line):
+            in_handoff = True
+            continue
+        if in_handoff:
+            m = re.match(r"^\s{4}-\s*(.*)$", line)
+            if m:
+                out["handoff"].append(m.group(1).strip().strip('"').strip("'"))
+            else:
+                in_handoff = False
     return out
 
 
@@ -50,35 +72,44 @@ def main() -> int:
         source = (plugin.get("source") or "").strip()
         m = re.match(r"^\./skills/([^/]+)/?$", source)
         if not m:
-            continue  # 聚合入口等非单技能条目跳过
+            continue
         name = m.group(1)
         skill_md = root / "skills" / name / "SKILL.md"
+        problems = []
+        fm = {}
         if not skill_md.exists():
-            rows.append({"name": name, "status": "缺少 SKILL.md"})
-            continue
-        fm = read_frontmatter(skill_md)
-        status = ""
-        if fm.get("name") and fm["name"] != name:
-            status = f"名称不一致：frontmatter 为 {fm['name']}"
+            problems.append("缺少 SKILL.md")
+        else:
+            fm = frontmatter(skill_md)
+            if fm.get("name") and fm["name"] != name:
+                problems.append(f"名称不一致：frontmatter 为 {fm['name']}")
+            if not fm.get("handoff"):
+                problems.append("缺少 metadata.didiskill-handoff")
         rows.append(
             {
                 "name": name,
                 "description": fm.get("description", plugin.get("description", "")),
-                "status": status,
+                "handoff": fm.get("handoff", []),
+                "problems": problems,
             }
         )
 
     if "--json" in sys.argv:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
-        return 0
+    else:
+        print(f"# {data.get('name', 'skills')} · {len(rows)} 个候选技能\n")
+        for row in rows:
+            print(f"## {row['name']}")
+            if row["description"]:
+                print(row["description"])
+            for line in row["handoff"]:
+                print(f"- {line}")
+            for p in row["problems"]:
+                print(f"⚠ {p}")
+            print()
 
-    print(f"# {data.get('name', 'skills')} · {len(rows)} 个技能\n")
-    for row in rows:
-        print(f"- `{row['name']}`")
-        if row.get("description"):
-            print(f"  {row['description']}")
-        if row.get("status"):
-            print(f"  ⚠ {row['status']}")
+    if "--strict" in sys.argv and any(row["problems"] for row in rows):
+        return 1
     return 0
 
 

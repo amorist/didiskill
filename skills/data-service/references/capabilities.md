@@ -17,7 +17,7 @@
 | `social.xiaohongshu.comments_batch.comments` | 多链接评论一次取 | `urls`（1–20 条） | 按目标数 |
 | `social.xiaohongshu.user_posts.list` | 账号笔记列表 | `user_id` | ≈¥0.037/页 |
 | `social.xiaohongshu.hashtag.list` | 话题页内容 | `topic_id` | ≈¥0.037/页 |
-| `social.douyin.search` | 关键词搜视频 | `keyword`（`sort` / `publish_time`） | ≈¥0.056/10 条 |
+| `social.douyin.search` | 关键词搜视频（行带 `author_follower_count`） | `keyword`（`sort` / `publish_time`） | ≈¥0.056/10 条 |
 | `social.douyin.video.detail` | 单条视频详情 | `url` | ≈¥0.004/次 |
 | `social.douyin.transcript` | 口播文稿 | `url` | ≈¥0.004/次 |
 | `social.douyin.comments` | 评论（每页约 20 条） | `url` | ≈¥0.004/页 |
@@ -87,6 +87,10 @@
 | `social.xiaohongshu.trending.list` | 小红书热榜 | — | ≈¥0.037/次 |
 | `social.douyin.trending.list` | 抖音热榜（`boards`：hotspot / seeding / entertainment …） | — | ≈¥0.004/次 |
 | `social.douyin.trending_history.list` | 抖音热榜历史（`hours` 1–168） | — | ≈¥0.004/次 |
+| `social.douyin.billboard_low_fan_explosion.list` | 热点宝低粉爆款榜（原生低粉榜，行带作者粉丝数 + 真实播放） | `time_window`（`1h` / `1d` / `3d` / `7d`），`keyword` 可选 | ≈¥0.005/页 |
+| `social.douyin.billboard_video_hot.list` | 热点宝视频热榜（`board`：`all` / `follower_growth` / `like_rate`） | — | ≈¥0.005/页 |
+| `social.douyin.billboard_high_completion.list` | 热点宝高完播率榜 | — | ≈¥0.005/页 |
+| `social.xiaohongshu.pgy_content_square.list` | 蒲公英内容广场（按热度排，带作者粉丝数，最多 100 条） | `keyword` | ≈¥0.107/页 |
 | `social.weibo.trending.list` | 微博热搜 | — | 便宜档 |
 | `social.twitter.trending.list` | X / Twitter 趋势 | — | 便宜档 |
 | `social.wechat_oa.wechat_index.list` | 微信指数（相对值） | `keyword` | ≈¥0.037/次 |

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
-  "notice": "新增 didiskill 调度台：按问题选技能、拆步骤、在技能之间交接，并守住报价授权与个人信息边界",
+  "version": "0.3.0",
+  "notice": "新增 data-low-fan-viral：按平台找低粉爆款，逐档标清原生榜 / 一条直出 / 需补作者资料 / 无接口",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

@@ -1,6 +1,11 @@
 ---
 name: douyin-open-cli
 description: 抖音开放 CLI（douyin-open-cli）的安装与调用手册 —— macOS/Linux 与 Windows 的安装方式、投放渠道版安装、Windows 手动 ZIP 安装、扫码登录、命令探查、写入前的预览与确认、自动更新与手动升级。用户要在本机安装、升级、登录或排查 douyin-open-cli，或想用它取抖音账号数据、调用开放平台接口时使用。
+metadata:
+  didiskill-handoff:
+    - "接到：本机要安装、升级、扫码登录或排查抖音开放 CLI"
+    - "交出：可用的 CLI 与登录态、命令结果"
+    - "不交出：替用户完成授权确认；未经确认的写入（--yes）"
 ---
 
 # 抖音开放 CLI

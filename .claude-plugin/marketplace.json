@@ -4,8 +4,8 @@
     "name": "amorist"
   },
   "metadata": {
-    "description": "底迪 skill：调度台 + 鹦鹉 AI 数据服务取数流程、抖音开放 CLI、照片填空诗视频等 11 个中文 Agent Skill。",
-    "version": "0.2.0"
+    "description": "底迪 skill：调度台 + 鹦鹉 AI 数据服务取数流程、抖音开放 CLI、照片填空诗视频等 12 个中文 Agent Skill。",
+    "version": "0.3.0"
   },
   "plugins": [
     {
@@ -13,7 +13,7 @@
       "description": "底迪 skill 全量入口兼调度台：接住问题、选出该用的技能并在本轮推进，装一次即获得 skills/ 下全部技能。",
       "source": "./",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "toolkit",
       "keywords": [
         "chinese",
@@ -29,7 +29,7 @@
       "description": "鹦鹉 AI 数据服务的取数手册：发现能力、报价授权、参数体检、调用翻页、异步等待、错误处理与交付规范。",
       "source": "./skills/data-service",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "data-service",
       "keywords": [
         "data",
@@ -43,7 +43,7 @@
       "description": "按赛道圈对标账号，再用同类对标、涨粉趋势、粉丝画像打分，输出可跟进的对标清单。",
       "source": "./skills/data-competitor-discovery",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "data-service",
       "keywords": [
         "benchmark",
@@ -57,7 +57,7 @@
       "description": "把一条爆款拆成选题、钩子、结构、互动点与可复用骨架。",
       "source": "./skills/data-viral-teardown",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "data-service",
       "keywords": [
         "content",
@@ -70,7 +70,7 @@
       "description": "多平台热榜、微信指数与全网讨论交叉验证，判断一个选题的时机与切入角度。",
       "source": "./skills/data-trend-radar",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "data-service",
       "keywords": [
         "trend",
@@ -83,7 +83,7 @@
       "description": "批量取评论与讨论，去噪聚类后把真实需求落成选题库与话术库。",
       "source": "./skills/data-audience-mining",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "data-service",
       "keywords": [
         "comments",
@@ -92,11 +92,26 @@
       ]
     },
     {
+      "name": "data-low-fan-viral",
+      "description": "按平台找低粉爆款：抖音原生低粉榜、快手/知乎/Instagram/小红书蒲公英一条直出、B 站/YouTube/TikTok/微博补一次作者资料；每次先让用户选平台。",
+      "source": "./skills/data-low-fan-viral",
+      "strict": true,
+      "version": "0.3.0",
+      "category": "data-service",
+      "keywords": [
+        "low-fan",
+        "viral",
+        "accounts",
+        "xiaohongshu",
+        "douyin"
+      ]
+    },
+    {
       "name": "data-enterprise-due-diligence",
       "description": "企业涉诉、失信、联系人与关联四条读数，产出带来源的风险摘要。",
       "source": "./skills/data-enterprise-due-diligence",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "data-service",
       "keywords": [
         "due-diligence",
@@ -109,7 +124,7 @@
       "description": "发布后复盘：回采自己号各平台作品与互动数，建可比作品表，找出有效选题与形式并给出下轮调整。",
       "source": "./skills/data-content-review",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "data-service",
       "keywords": [
         "review",
@@ -122,7 +137,7 @@
       "description": "定报价与选品的可比口径：同量级报价中位数、可带货候选品与内容角度。",
       "source": "./skills/data-monetization",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "data-service",
       "keywords": [
         "pricing",
@@ -135,7 +150,7 @@
       "description": "抖音开放 CLI 的安装、登录、调用与升级手册：macOS/Linux 与 Windows 安装、渠道版、扫码登录、写入前预览确认、自动更新与手动升级。",
       "source": "./skills/douyin-open-cli",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "developer-tools",
       "keywords": [
         "douyin",
@@ -149,7 +164,7 @@
       "description": "把一张照片做成填空小诗竖版视频：读懂照片、写 3–4 行小诗，把 5–7 个局部抠出来飞进诗句空格，输出带配乐的 1080×1440 视频与封面。",
       "source": "./skills/photo-poem-blank",
       "strict": true,
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "content-creation",
       "keywords": [
         "photo",

@@ -18,6 +18,7 @@
 | [data-viral-teardown](skills/data-viral-teardown/SKILL.md)                     | 把一条爆款拆成选题、钩子、结构、互动点与可复用骨架            | "这条为什么火"" 帮我拆一下 "                       |
 | [data-trend-radar](skills/data-trend-radar/SKILL.md)                           | 多平台热榜 + 微信指数 + 新闻 / 论坛交叉验证，判断选题时机    | "这个热点还能不能跟"" 下周做什么 "                    |
 | [data-audience-mining](skills/data-audience-mining/SKILL.md)                   | 批量取评论、去噪、聚类，把需求变成选题库                 | "大家在关心什么"" 下一批选题从哪来 "                   |
+| [data-low-fan-viral](skills/data-low-fan-viral/SKILL.md)                       | 按平台找低粉爆款：原生榜 / 一条直出 / 要补作者资料，逐档说清     | "找低粉爆款"" 小号怎么起量的 "                   |
 | [data-enterprise-due-diligence](skills/data-enterprise-due-diligence/SKILL.md) | 企业涉诉 / 失信 / 联系人 / 关联四条读数，产出带来源的风险摘要  | "查一下这家公司靠不靠谱"                           |
 | [data-content-review](skills/data-content-review/SKILL.md)                     | 回采自己号的作品与互动数，建可比作品表，找出有效选题与形式        | "复盘一下这个月"" 哪条数据最好 "                     |
 | [data-monetization](skills/data-monetization/SKILL.md)                         | 同量级报价中位数、可带货候选品与内容角度                 | "我该报多少钱"" 带什么货 ""选品怎么选"                 |
@@ -28,7 +29,7 @@
 
 ## 使用前提
 
-八个数据技能都需要一个数据服务账号，并在「接入与凭证」里签发一把接入凭证（`Bearer`）。凭证按家族授权（社交内容 / 全网搜索 / 核验 …），没开的家族在目录里就不会出现。`douyin-open-cli` 只需要抖音扫码登录，`photo-poem-blank` 只需要本机有 `python3`（Pillow、numpy、scipy）和 `ffmpeg`。
+九个数据技能都需要一个数据服务账号，并在「接入与凭证」里签发一把接入凭证（`Bearer`）。凭证按家族授权（社交内容 / 全网搜索 / 核验 …），没开的家族在目录里就不会出现。`douyin-open-cli` 只需要抖音扫码登录，`photo-poem-blank` 只需要本机有 `python3`（Pillow、numpy、scipy）和 `ffmpeg`。
 
 MCP 客户端（Claude Code、Cursor 等）：
 
@@ -120,7 +121,9 @@ didiskill/
 └── skills/
     ├── didiskill/                 # 调度台入口
     │   ├── SKILL.md
-    │   └── scripts/list-skills.py # 从 marketplace.json 列出已登记技能
+    │   └── scripts/
+    │       ├── list-skills.py     # 按 marketplace.json 列出候选与接手字段
+    │       └── check-update.sh    # 24h 节流的版本检查，读 UPDATE.json
     ├── data-service/
     │   ├── SKILL.md
     │   └── references/
@@ -130,6 +133,7 @@ didiskill/
     ├── data-viral-teardown/
     ├── data-trend-radar/
     ├── data-audience-mining/
+    ├── data-low-fan-viral/
     ├── data-content-review/
     ├── data-monetization/
     ├── data-enterprise-due-diligence/
