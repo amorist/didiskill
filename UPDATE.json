@@ -1,5 +1,5 @@
 {
-  "version": "0.6.2",
-  "notice": "移除能力速查的核验族（个人司法与信用、婚姻、社保评估、运营商要素、名下车辆），身份核验类读数不再列入范围",
+  "version": "0.6.3",
+  "notice": "读能力范围不再列运营商与车辆：范围声明改为「身份核验、个人资产与要素校验类读数」统一表述",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }
