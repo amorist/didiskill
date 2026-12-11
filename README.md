@@ -4,9 +4,9 @@
 
 - **内容**（8 个）：选题、对标、拆解、趋势、评论、低粉起量、复盘，另有 AI 短视频和照片小诗视频。
 - **电商**（3 个）：选品、报价与选品口径、TikTok Shop 数据查询。
-- **通用**（3 个）：取数底座、企业尽调、抖音开放 CLI。
+- **通用**（2 个）：取数底座、抖音开放 CLI。
 
-数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和个人信息这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`——它内置了 9 条常见场景链路。
+数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和个人信息这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`——它内置了 8 条常见场景链路。
 
 每个技能是一个独立文件夹，里面一份 `SKILL.md`。放进支持 Agent Skills 的客户端即可被自动发现。
 
@@ -18,7 +18,6 @@
 | --- | --- | --- |
 | [didiskill](skills/didiskill/SKILL.md) | 调度台：判断该直接回答还是调技能，按场景链路排顺序与交接 | 不知道用哪个 / 第一次用 / 要组合多个技能 |
 | [data-service](skills/data-service/SKILL.md) | 取数底座：入口选择、报价与授权、参数体检、翻页、异步、错误处理、交付规范 | 要接 MCP / 排查 4xx / 额度 / 空结果 |
-| [data-enterprise-due-diligence](skills/data-enterprise-due-diligence/SKILL.md) | 企业涉诉 / 失信 / 联系人 / 关联四条读数，产出带来源的风险摘要 | "查一下这家公司靠不靠谱" |
 | [douyin-open-cli](skills/douyin-open-cli/SKILL.md) | 抖音开放 CLI 的安装、扫码登录、命令探查、写入前预览与自动升级 | "装一下抖音 CLI"" 升级 douyin-open-cli " |
 
 ### 内容
@@ -46,7 +45,7 @@
 
 ## 场景链路
 
-`/didiskill` 里预排了 9 条，挑一条再按你手上已有的东西删步骤：
+`/didiskill` 里预排了 8 条，挑一条再按你手上已有的东西删步骤：
 
 | 场景 | 链路 |
 | --- | --- |
@@ -56,7 +55,6 @@
 | TikTok 选品 | kalodata → 选品四格 → 报价口径 |
 | 选品到成片 | kalodata → kaloclip |
 | 爆款复刻 | 爆款拆解 → kaloclip / photo-poem-blank |
-| 合作前摸底 | 企业尽调 →（可选）声量补充 |
 | 单点取数 | data-service 直跑 |
 | 装工具 | douyin-open-cli 单跑 |
 
@@ -64,7 +62,7 @@
 
 ## 使用前提
 
-十个鹦鹉数据技能都需要一个数据服务账号，并在「接入与凭证」里签发一把接入凭证（`Bearer`）。凭证按家族授权（社交内容 / 全网搜索 / 核验 …），没开的家族在目录里就不会出现。
+九个鹦鹉数据技能都需要一个数据服务账号，并在「接入与凭证」里签发一把接入凭证（`Bearer`）。凭证按家族授权（社交内容 / 全网搜索 / 核验 …），没开的家族在目录里就不会出现。
 
 `kalodata` 与 `kaloclip` 共用一把 KaloData 开放平台 key（在 [账号页](https://www.kalodata.com/open-center/account) 生成）；`douyin-open-cli` 只要抖音扫码登录；`photo-poem-blank` 只要本机有 `python3`（Pillow、numpy、scipy）和 `ffmpeg`。
 
@@ -143,7 +141,6 @@ claude plugin install photo-poem-blank@didiskill # 或单个技能
 ```text
 /douyin-open-cli 帮我在 Mac 上装好并登录
 /kalodata 查一下 US 站销量前 10 的商品
-/data-enterprise-due-diligence 查一下这家公司有没有官司
 ```
 
 调度台只做选择与交接，报价、付费、个人信息这几道门由你当轮决定。想核对它到底装了哪些技能，运行：
@@ -174,7 +171,6 @@ didiskill/
     │   ├── SKILL.md
     │   ├── references/            # 接入说明、能力速查
     │   └── scripts/keys.py
-    ├── data-enterprise-due-diligence/
     ├── douyin-open-cli/
     │   ├── SKILL.md
     │   └── references/installation-guide.md

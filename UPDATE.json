@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
-  "notice": "目录改回平铺，分类写进 README 与插件 category；调度台新增 9 条场景链路",
+  "version": "0.4.2",
+  "notice": "下线 data-enterprise-due-diligence（合作前摸底），场景链路调整为 8 条",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

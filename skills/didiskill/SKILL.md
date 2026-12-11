@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.4.1"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.4.2"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -45,12 +45,11 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 - 脚本读不到时，退回读 `.claude-plugin/marketplace.json`，再读对应技能的 `SKILL.md` frontmatter；仍无法发现时说明能力发现受阻。
 - 下表的「接到什么 / 交出什么」是速查，**以交接字段和技能正文为准**；两者不一致时按正文调整安排，并指出不一致。
 
-**通用**（3）
+**通用**（2）
 
 | 技能 | 接到什么 | 交出什么 | 不承担 |
 | --- | --- | --- | --- |
 | `data-service` | 要调鹦鹉 AI 数据服务：选入口、报价、调参、翻页、异步、报错、交付格式 | 可执行的取数动作与规范输出 | 具体业务结论；它只保证"取到、取对、交付对" |
-| `data-enterprise-due-diligence` | "这家公司靠不靠谱""合作前摸个底" | 涉诉 / 失信 / 联系人 / 关联四条读数 + 带来源的风险摘要 | 替用户下"能不能合作"的判断 |
 | `douyin-open-cli` | 安装 / 升级 / 扫码登录 / 排查抖音开放 CLI | 装好的 CLI 与登录态、可用的命令结果 | 替用户确认授权；写操作必须用户点头 |
 
 **内容**（8）
@@ -77,7 +76,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 三条贯穿全部数据技能的硬规则，任何组合都不能跳：
 
 1. 先经 `data-service` 完成报价与授权，再取数；用户没确认付费，不发起计费调用。
-2. 涉及个人信息、企业风险、司法类读数时，单独说明用途、打码展示、不外传。
+2. 涉及个人信息、涉诉 / 失信等司法与信用类读数时，单独说明用途、打码展示、不外传。
 3. 报价与能力目录会变，调用前以服务返回的现值（`data_list_capabilities` / `dataGateway__list_scenes`）为准，不引用技能里的历史价格。
 4. 需要 key 的技能（`data-service` 系、`kalodata`、`kaloclip`）先跑该技能目录里的 `scripts/keys.py check <profile>`（`data-service`、`kalodata`、`kaloclip` 各带一份）；缺 key 时让用户自己生成，并在终端用 `keys.py set` 存到 `~/.didiskill/keys/`，**不要请用户把 key 粘进对话**，也不要把 key 写进文件或提交。
 
@@ -109,14 +108,10 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 `data-viral-teardown` 出骨架 → `kaloclip` 按骨架出脚本与成片；纯照片形式改走 `photo-poem-blank`
 停：一句版权与照搬风险提示，不复刻具体画面与文案。
 
-**7. 合作前摸底** —— "这家公司能不能合作"
-`data-enterprise-due-diligence` 四条读数 → 需要舆论面时 `data-service` 补一条声量查询
-停：个人信息打码、单独说明用途；只给风险摘要，不给"能不能合作"的结论。
-
-**8. 单点取数** —— "帮我查个数"
+**7. 单点取数** —— "帮我查个数"
 `data-service` 直跑：报价 → 取数 → 按统一格式交付，不套业务结论。
 
-**9. 装工具** —— "把抖音 CLI 装好"
+**8. 装工具** —— "把抖音 CLI 装好"
 `douyin-open-cli` 单跑：装 → 扫码登录 → 给可用命令；写操作先 `--dry-run`。
 
 挑链路时先看用户手上已有什么（已有对标账号就跳过第 1 步），再看终点要什么（只要数据就不要接创作技能）。链路里出现两种合理解法、结果性质不同时说明取舍让用户选。

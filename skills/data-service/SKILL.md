@@ -1,6 +1,6 @@
 ---
 name: data-service
-description: 鹦鹉 AI 数据服务（[parrot.amorist.cn](https://parrot.amorist.cn)）的取数手册 —— 怎样发现一条能力、报价并取得付费授权、体检参数、调用与翻页、等异步任务、处理错误，以及结果该怎么交付。用户要在对话里查企业 / 个人 / 车辆 / 司法 / 运营商 / 社媒 / 全网搜索 / 电商商品等外部数据，或要接 MCP、排查 4xx / 额度 / 空结果时使用。单条业务链路的完整打法见同仓库的 data-competitor-discovery、data-viral-teardown、data-trend-radar、data-audience-mining、data-low-fan-viral、data-content-review、data-monetization、data-product-selection、data-enterprise-due-diligence。
+description: 鹦鹉 AI 数据服务（[parrot.amorist.cn](https://parrot.amorist.cn)）的取数手册 —— 怎样发现一条能力、报价并取得付费授权、体检参数、调用与翻页、等异步任务、处理错误，以及结果该怎么交付。用户要在对话里查企业 / 个人 / 车辆 / 司法 / 运营商 / 社媒 / 全网搜索 / 电商商品等外部数据，或要接 MCP、排查 4xx / 额度 / 空结果时使用。单条业务链路的完整打法见同仓库的 data-competitor-discovery、data-viral-teardown、data-trend-radar、data-audience-mining、data-low-fan-viral、data-content-review、data-monetization、data-product-selection。
 metadata:
   didiskill-handoff:
     - "接到：要把某个数据需求真正取回来（选入口、报价授权、体检参数、翻页、异步、报错）"
