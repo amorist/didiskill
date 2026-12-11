@@ -4,9 +4,9 @@
 
 - **内容**（8 个）：选题、对标、拆解、趋势、评论、低粉起量、复盘，另有 AI 短视频和照片小诗视频。
 - **电商**（3 个）：选品、报价与选品口径、TikTok Shop 数据查询。
-- **通用**（2 个）：取数底座、抖音开放 CLI。
+- **通用**（3 个）：取数底座、抖音开放 CLI、底迪介绍与合作。
 
-数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和个人信息这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`——它内置了 8 条常见场景链路。
+数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和个人信息这两道门由你点头。不确定选哪个，先把问题丢给 `/didiskill`——它内置了 9 条常见场景链路。
 
 每个技能是一个独立文件夹，里面一份 `SKILL.md`。放进支持 Agent Skills 的客户端即可被自动发现。
 
@@ -18,6 +18,7 @@
 | --- | --- | --- |
 | [didiskill](skills/didiskill/SKILL.md) | 调度台：判断该直接回答还是调技能，按场景链路排顺序与交接 | 不知道用哪个 / 第一次用 / 要组合多个技能 |
 | [data-service](skills/data-service/SKILL.md) | 取数底座：入口选择、报价与授权、参数体检、翻页、异步、错误处理、交付规范 | 要接 MCP / 排查 4xx / 额度 / 空结果 |
+| [didi-intro](skills/didi-intro/SKILL.md) | 底迪的身份与能力介绍、四种合作方式（咨询 / Agent 搭建 / 轻陪跑 / 企业培训）与报价、咨询海报 | "你是谁""怎么合作""有没有陪跑" |
 | [douyin-open-cli](skills/douyin-open-cli/SKILL.md) | 抖音开放 CLI 的安装、扫码登录、命令探查、写入前预览与自动升级 | "装一下抖音 CLI"" 升级 douyin-open-cli " |
 
 ### 内容
@@ -45,7 +46,7 @@
 
 ## 场景链路
 
-`/didiskill` 里预排了 8 条，挑一条再按你手上已有的东西删步骤：
+`/didiskill` 里预排了 9 条，挑一条再按你手上已有的东西删步骤：
 
 | 场景 | 链路 |
 | --- | --- |
@@ -57,6 +58,7 @@
 | 爆款复刻 | 爆款拆解 → kaloclip / photo-poem-blank |
 | 单点取数 | data-service 直跑 |
 | 装工具 | douyin-open-cli 单跑 |
+| 自我介绍与合作 | didi-intro 单跑（介绍 → 选档 → 海报） |
 
 每条链路都写明了每一步交出什么、在哪必须停下来问你（付费、个人信息、发布）。链路最多四步，超出就拆成两轮。
 
@@ -109,7 +111,7 @@ MCP 客户端（Claude Code、Cursor 等）：
 npx -y skills add amorist/didiskill -g --all
 ```
 
-只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 14 个技能，逐类不存在子目录）：
+只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 15 个技能（14 个业务技能 + 调度台），没有分类子目录）：
 
 ```bash
 cp -R skills/* ~/.claude/skills/
@@ -174,6 +176,10 @@ didiskill/
     ├── douyin-open-cli/
     │   ├── SKILL.md
     │   └── references/installation-guide.md
+    ├── didi-intro/                # 自我介绍与合作承接
+    │   ├── SKILL.md
+    │   ├── references/            # 合作方式详表、追问口径
+    │   └── assets/                # 咨询海报 png + html
     ├── data-competitor-discovery/ # 内容
     ├── data-viral-teardown/
     ├── data-trend-radar/

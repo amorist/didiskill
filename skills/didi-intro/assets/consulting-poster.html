@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 落地咨询与合作方式</title>
+  <style>
+    :root {
+      --paper: #ffffff;
+      --paper-2: #f3f6fb;
+      --paper-3: #edf3ff;
+      --ink: #111827;
+      --body: #394354;
+      --muted: #7a8393;
+      --line: #e2e7ef;
+      --line-strong: #c9d2e0;
+      --accent: #1f56d6;
+      --accent-strong: #1747b0;
+      --accent-soft: #2e63dc;
+      --display: "DingTalk JinBuTi", "HarmonyOS Sans", sans-serif;
+      --sans: "HarmonyOS Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: "DIN Alternate", "Inter", "Avenir Next", "PingFang SC", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    .nowrap { white-space: nowrap; }
+    html { background: #e9edf3; }
+    body {
+      margin: 0;
+      padding: 48px 24px;
+      background: #e9edf3;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      width: 1080px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 64px 80px 56px;
+      overflow: hidden;
+      background:
+        radial-gradient(90% 20% at 50% 0%, rgba(31,86,214,.07), transparent 72%),
+        var(--paper);
+      box-shadow: 0 24px 70px rgba(17, 39, 84, .10);
+    }
+    .page::before {
+      content: "合作";
+      position: absolute;
+      top: 96px;
+      right: 12px;
+      z-index: 0;
+      font-size: 220px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.09em;
+      white-space: nowrap;
+      color: rgba(31, 86, 214, .055);
+      pointer-events: none;
+    }
+    .page > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .issue-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 3px double var(--line-strong);
+      font-family: var(--mono);
+      font-size: 17px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #5e6878;
+    }
+    .issue-row .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .issue-row .right { margin-left: auto; }
+
+    .hero {
+      padding: 48px 0 46px;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .kicker::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      margin: 0 0 22px;
+      font-size: 90px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -.035em;
+      color: var(--accent-strong);
+    }
+    .hero-profile {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 264px;
+      gap: 44px;
+      align-items: start;
+      margin: 0 0 30px;
+    }
+    .hero-profile-copy,
+    .hero-photo { position: relative; z-index: 1; }
+    .profile-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .profile-eyebrow::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+    }
+    .profile-name {
+      margin: 14px 0 7px;
+      font-family: var(--display);
+      font-size: 54px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      color: var(--accent-strong);
+    }
+    .profile-role {
+      margin: 0 0 7px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #273750;
+    }
+    .profile-focus {
+      margin: 0 0 25px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: .03em;
+      color: var(--accent);
+    }
+    .profile-statement {
+      margin: 0;
+      max-width: 610px;
+      font-size: 30px;
+      line-height: 1.58;
+      letter-spacing: -.01em;
+      color: var(--ink);
+    }
+    .profile-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 26px;
+      margin-top: 28px;
+      border-top: 2px solid var(--accent);
+    }
+    .profile-fact {
+      padding: 16px 0 15px;
+      border-bottom: 1px solid var(--line);
+    }
+    .profile-fact > span {
+      display: block;
+      margin-bottom: 7px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .profile-fact strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #263650;
+    }
+    .profile-fact p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+      color: #58657a;
+    }
+    .profile-service {
+      margin: 21px 0 0;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .profile-service strong {
+      margin-right: 8px;
+      color: #3f4d63;
+    }
+    .hero-photo {
+      position: relative;
+      margin: 0;
+      overflow: visible;
+      background: transparent;
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid rgba(31, 86, 214, .28);
+      box-shadow: 14px 14px 0 #dbe7ff, 0 16px 36px rgba(17, 39, 84, .10);
+    }
+    .hero-photo figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 15px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .service-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin: 0 0 24px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--accent-strong);
+    }
+    .service-line .sep {
+      font-weight: 400;
+      color: #a8b7d8;
+    }
+    .audience {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .audience span {
+      padding: 10px 16px;
+      border: 1px solid #cbd8f4;
+      background: var(--paper-3);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--accent-strong);
+    }
+    .lead {
+      margin: 0;
+      padding-left: 20px;
+      border-left: 3px solid var(--accent);
+      font-size: 32px;
+      line-height: 1.7;
+      color: var(--body);
+    }
+
+    .services {
+      padding-top: 46px;
+    }
+    .services-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+    .services-head h2 {
+      margin: 0;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      color: var(--accent-strong);
+    }
+    .services-meta {
+      padding-top: 6px;
+      font-family: var(--mono);
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .offer-list {
+      border-top: 1px solid var(--line-strong);
+    }
+    .offer {
+      padding: 30px 0 28px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .offer-head {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: start;
+    }
+    .offer-nb {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(31, 86, 214, .26);
+      background: var(--paper-3);
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0;
+      color: var(--accent);
+    }
+    .offer-nb::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+    }
+    .offer-title {
+      margin: 0;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -.015em;
+      color: var(--accent-strong);
+    }
+    .offer-type {
+      margin: 7px 0 0;
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .offer-price {
+      padding-top: 1px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .offer-price strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.05em;
+      color: var(--accent-strong);
+    }
+    .offer-price small {
+      display: block;
+      margin-top: 5px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .offer-price .price-note {
+      margin-top: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: normal;
+    }
+
+    .offer-body {
+      margin-left: 84px;
+      padding-top: 8px;
+    }
+    .offer-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 20px;
+      padding: 17px 0;
+      border-top: 1px solid var(--line);
+    }
+    .offer-row:first-child {
+      margin-top: 18px;
+    }
+    .offer-label {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.55;
+      letter-spacing: .08em;
+      color: var(--accent);
+    }
+    .offer-copy {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.65;
+      color: var(--body);
+    }
+    .offer-line {
+      margin: 4px 0 0 84px;
+      padding: 17px 20px;
+      border-left: 3px solid var(--accent);
+      background: var(--paper-3);
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #173a78;
+    }
+    .offer-note {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .choose {
+      margin-top: 48px;
+      padding: 38px 34px 32px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+    .choose h2 {
+      margin: 0 0 24px;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      color: var(--accent-strong);
+    }
+    .choose-list {
+      border-top: 1px solid var(--line-strong);
+    }
+    .choose-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .choose-item span {
+      font-size: 30px;
+      line-height: 1.55;
+      color: var(--body);
+    }
+    .choose-item strong {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: right;
+      color: var(--accent);
+    }
+
+    .booking {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 270px;
+      gap: 46px;
+      align-items: center;
+      margin-top: 54px;
+      padding: 38px 42px 40px;
+      overflow: hidden;
+      border-top: 4px solid var(--accent);
+      background:
+        radial-gradient(80% 120% at 88% 18%, rgba(43, 92, 190, .30), transparent 62%),
+        #0b1730;
+      box-shadow: 0 20px 46px rgba(11, 23, 48, .16);
+    }
+    .booking::before {
+      content: "预约";
+      position: absolute;
+      right: 300px;
+      bottom: -42px;
+      z-index: 0;
+      font-family: var(--display);
+      font-size: 168px;
+      line-height: 1;
+      letter-spacing: -.06em;
+      color: rgba(255, 255, 255, .04);
+      pointer-events: none;
+    }
+    .booking::after {
+      content: "";
+      position: absolute;
+      top: 20px;
+      right: 292px;
+      z-index: 0;
+      width: 230px;
+      height: 260px;
+      background-image: radial-gradient(circle, rgba(126, 162, 255, .34) 1.2px, transparent 1.4px);
+      background-size: 18px 18px;
+      opacity: .42;
+      -webkit-mask-image: linear-gradient(135deg, transparent 4%, #000 46%, #000 72%, transparent 100%);
+      mask-image: linear-gradient(135deg, transparent 4%, #000 46%, #000 72%, transparent 100%);
+      pointer-events: none;
+    }
+    .booking-main {
+      position: relative;
+      z-index: 1;
+    }
+    .booking-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .booking-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #9dbaff;
+    }
+    .booking-label::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      background: #7da2ff;
+    }
+    .booking-index {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(205, 220, 248, .62);
+    }
+    .booking-copy {
+      margin: 18px 0 0;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.52;
+      color: #ffffff;
+    }
+    .booking-note {
+      display: inline-block;
+      margin: 20px 0 0;
+      padding: 8px 13px;
+      border: 1px solid rgba(157, 186, 255, .26);
+      background: rgba(255, 255, 255, .06);
+      font-family: var(--mono);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .04em;
+      color: #b9cdf4;
+    }
+    .booking-note strong {
+      color: #ffffff;
+    }
+    .booking-steps {
+      display: flex;
+      gap: 28px;
+      margin-top: 27px;
+      padding-top: 17px;
+      border-top: 1px solid rgba(255, 255, 255, .15);
+    }
+    .booking-steps span {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #b8c8e8;
+      white-space: nowrap;
+    }
+    .booking-steps b {
+      margin-right: 7px;
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: #7da2ff;
+    }
+    .booking-qr {
+      position: relative;
+      z-index: 1;
+      width: 250px;
+      margin: 0;
+      justify-self: end;
+    }
+    .booking-qr::before {
+      content: "SCAN";
+      position: absolute;
+      top: -12px;
+      left: 17px;
+      z-index: 2;
+      padding: 5px 11px 4px;
+      background: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: .16em;
+      color: #ffffff;
+    }
+    .booking-qr-frame {
+      padding: 16px;
+      background: var(--paper);
+      box-shadow: 13px 13px 0 rgba(59, 108, 219, .34);
+    }
+    .booking-qr-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .booking-qr figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 14px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #a9bfe8;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      margin-top: 46px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 17px;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    .hero h1,
+    .services-head h2,
+    .offer-title,
+    .choose h2,
+    .page::before {
+      font-family: var(--display);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    @media (max-width: 900px) {
+      body { padding: 0; background: var(--paper); }
+      .page { padding: 40px 24px; box-shadow: none; }
+      .page::before { top: 130px; right: -16px; font-size: 160px; }
+      .hero h1 { font-size: 58px; }
+      .hero-profile { grid-template-columns: 1fr; gap: 28px; }
+      .hero-photo { width: 220px; }
+      .profile-name { font-size: 46px; }
+      .profile-role { font-size: 19px; }
+      .profile-statement { font-size: 26px; }
+      .profile-facts { grid-template-columns: 1fr; }
+      .lead { font-size: 26px; }
+      .services-head { grid-template-columns: 1fr; gap: 8px; }
+      .services-head h2 { font-size: 44px; }
+      .offer-head { grid-template-columns: 42px minmax(0, 1fr); gap: 14px; }
+      .offer-nb { font-size: 22px; }
+      .offer-title { font-size: 32px; }
+      .offer-price {
+        grid-column: 2;
+        padding-top: 12px;
+        text-align: left;
+      }
+      .offer-price strong { font-size: 40px; }
+      .offer-body { margin-left: 0; }
+      .offer-row { grid-template-columns: 1fr; gap: 6px; }
+      .offer-copy { font-size: 25px; }
+      .offer-line { margin-left: 0; font-size: 24px; }
+      .choose { padding: 28px 22px 24px; }
+      .choose h2 { font-size: 38px; }
+      .choose-item { grid-template-columns: 1fr; gap: 6px; }
+      .choose-item span { font-size: 25px; }
+      .choose-item strong { text-align: left; }
+      .booking { grid-template-columns: 1fr; gap: 34px; padding: 30px 24px 32px; }
+      .booking::before { right: -20px; font-size: 132px; }
+      .booking::after { display: none; }
+      .booking-copy { font-size: 29px; }
+      .booking-steps { flex-wrap: wrap; gap: 12px 22px; }
+      .booking-qr { width: 220px; justify-self: start; }
+      .footer { display: block; }
+      .footer span { display: block; }
+      .footer span + span { margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="issue-row">
+      <span>AI 商业落地</span><span class="dot"></span><span>Consulting</span>
+      <span class="right">Services · 2026</span>
+    </div>
+
+    <section class="hero">
+      <p class="kicker">Consulting / 合作方式</p>
+      <h1>从诊断到陪跑，<br>把 AI 落进日常经营</h1>
+      <div class="hero-profile">
+        <div class="hero-profile-copy">
+          <p class="profile-eyebrow">Profile / 顾问</p>
+          <h2 class="profile-name">底迪</h2>
+          <p class="profile-role">AI 商业落地专家 · AI 商业顾问</p>
+          <p class="profile-focus">AI × 品牌 / 文创 / 文化艺术</p>
+          <p class="profile-statement">自媒体、跨境电商、品牌和企业团队，<br><span class="nowrap">先看清眼下卡在哪</span>，<span class="nowrap">再选合作方式</span>。</p>
+          <div class="profile-facts">
+            <div class="profile-fact">
+              <span>Experience</span>
+              <strong>两家 500 强企业</strong>
+              <p><span class="nowrap">Apple 新产品导入</span></p>
+            </div>
+            <div class="profile-fact">
+              <span>Recognition</span>
+              <strong>企业 AI 落地</strong>
+              <p>获「全国商业企业管理<br>现代化创新成果奖」</p>
+            </div>
+            <div class="profile-fact">
+              <span>Teaching</span>
+              <strong>长期授课</strong>
+              <p><span class="nowrap">累计学员 2000+</span></p>
+            </div>
+            <div class="profile-fact">
+              <span>Clients</span>
+              <strong>品牌与跨境团队</strong>
+              <p>艾尔建美学、酷塑、麦卡伦、百威等</p>
+            </div>
+          </div>
+          <p class="profile-service"><strong>服务过</strong>医美、酒类、宠物品牌，以及跨境电商企业。</p>
+        </div>
+        <figure class="hero-photo">
+          <img src="consulting-portrait.png" alt="底迪，AI 商业落地顾问">
+          <figcaption><span>Portrait</span><span>2026</span></figcaption>
+        </figure>
+      </div>
+      <div class="service-line">
+        <span>诊断</span><span class="sep">/</span>
+        <span>Agent 团队搭建</span><span class="sep">/</span>
+        <span>年度陪跑</span><span class="sep">/</span>
+        <span>企业培训</span>
+      </div>
+      <p class="lead">账号定位、跨境流程、团队用 AI，卡住的地方不一样，<span class="nowrap">解法也不一样</span>。先解决最要紧的那一步，<span class="nowrap">不用一上来就选最重的合作方式</span>。</p>
+    </section>
+
+    <section class="services">
+      <div class="services-head">
+        <div>
+          <p class="kicker">Services / 服务</p>
+          <h2>四种合作方式</h2>
+        </div>
+      </div>
+
+      <div class="offer-list">
+        <article class="offer">
+          <div class="offer-head">
+            <div class="offer-nb">01</div>
+            <div>
+              <h3 class="offer-title">账号对标与商业模式咨询</h3>
+              <p class="offer-type">One-time Consultation</p>
+            </div>
+            <div class="offer-price"><strong>¥5,980</strong><small>/ 次</small></div>
+          </div>
+          <div class="offer-body">
+            <div class="offer-row">
+              <p class="offer-label">适合谁</p>
+              <p class="offer-copy">账号有内容，但定位、<br>对标或变现路径还不清楚。</p>
+            </div>
+            <div class="offer-row">
+              <p class="offer-label">咨询聚焦</p>
+              <p class="offer-copy">账号对标、内容定位、差异化、收入结构，<span class="nowrap">最后落到产品和转化路径</span>。</p>
+            </div>
+          </div>
+          <p class="offer-line">先把账号定位和变现路径定下来，再开始做内容。</p>
+        </article>
+
+        <article class="offer">
+          <div class="offer-head">
+            <div class="offer-nb">02</div>
+            <div>
+              <h3 class="offer-title">自媒体 / 跨境电商咨询<br><span class="nowrap">+ Agent 团队搭建</span></h3>
+              <p class="offer-type">Consulting + Agent Setup</p>
+            </div>
+            <div class="offer-price">
+              <strong>¥12,800</strong>
+              <small>/ 次</small>
+              <small class="price-note">含一年升级服务，次年续费</small>
+            </div>
+          </div>
+          <div class="offer-body">
+            <div class="offer-row">
+              <p class="offer-label">适合谁</p>
+              <p class="offer-copy">想把 AI 接进选题、内容、客服、上架等<span class="nowrap">日常工作</span>的人或小团队。</p>
+            </div>
+            <div class="offer-row">
+              <p class="offer-label">包含</p>
+              <p class="offer-copy">业务咨询 + Agent 团队搭建。</p>
+            </div>
+          </div>
+          <p class="offer-line">先把流程拆开，再决定哪些环节交给 Agent。</p>
+        </article>
+
+        <article class="offer">
+          <div class="offer-head">
+            <div class="offer-nb">03</div>
+            <div>
+              <h3 class="offer-title">AI 落地轻陪跑</h3>
+              <p class="offer-type">Annual Advisory</p>
+            </div>
+            <div class="offer-price"><strong>¥59,600</strong><small>/ 年</small></div>
+          </div>
+          <div class="offer-body">
+            <div class="offer-row">
+              <p class="offer-label">适合谁</p>
+              <p class="offer-copy">自媒体、跨境电商业务，需要持续调整<span class="nowrap">变现路径</span>和<span class="nowrap">营销路径</span>。</p>
+            </div>
+            <div class="offer-row">
+              <p class="offer-label">包含</p>
+              <p class="offer-copy">把变现和营销两条路径先设计出来，<br>年度内<span class="nowrap">按阶段调整</span>。</p>
+            </div>
+          </div>
+          <p class="offer-line">轻量介入、按月推进，重点是路径设计和推进节奏。</p>
+        </article>
+
+        <article class="offer">
+          <div class="offer-head">
+            <div class="offer-nb">04</div>
+            <div>
+              <h3 class="offer-title">企业 AI 培训</h3>
+              <p class="offer-type">Corporate Training</p>
+            </div>
+            <div class="offer-price"><strong>¥15,000</strong><small>/ 天</small></div>
+          </div>
+          <div class="offer-body">
+            <div class="offer-row">
+              <p class="offer-label">适合谁</p>
+              <p class="offer-copy">企业团队统一 AI 认知、找业务落地点。</p>
+            </div>
+            <div class="offer-row">
+              <p class="offer-label">包含</p>
+              <p class="offer-copy">一天企业培训，不限人数；<br>围绕实际业务讲方法、案例和现场练习。</p>
+            </div>
+          </div>
+          <p class="offer-line">后续落地按项目付费。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="choose">
+      <p class="kicker">Decision / 怎么选</p>
+      <h2>先看问题，再选方式</h2>
+      <div class="choose-list">
+        <div class="choose-item"><span>账号定位和变现没想清</span><strong>01 账号对标与商业模式咨询</strong></div>
+        <div class="choose-item"><span>要把 AI 接进日常流程</span><strong>02 咨询 + Agent 团队搭建</strong></div>
+        <div class="choose-item"><span>需要一年持续调整</span><strong>03 AI 落地轻陪跑</strong></div>
+        <div class="choose-item"><span>企业团队先统一认知</span><strong>04 企业 AI 培训</strong></div>
+      </div>
+    </section>
+
+    <div class="booking">
+      <div class="booking-main">
+        <div class="booking-topline">
+          <span class="booking-label">Booking / 预约</span>
+          <span class="booking-index">05 / Contact</span>
+        </div>
+        <p class="booking-copy">扫码添加微信，<br>沟通合作方式与排期。</p>
+        <p class="booking-note">添加时备注 <strong>「合作」</strong></p>
+        <div class="booking-steps">
+          <span><b>01</b>扫码</span>
+          <span><b>02</b>备注合作</span>
+          <span><b>03</b>约时间</span>
+        </div>
+      </div>
+      <figure class="booking-qr">
+        <div class="booking-qr-frame">
+          <img src="wechat-qr.png" alt="微信二维码">
+        </div>
+        <figcaption><span>WeChat</span><span>扫码 / 长按识别</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="footer">
+      <span>具体交付范围、周期与排期，以双方确认单为准。</span>
+      <span>AI Business Practice · Consulting</span>
+    </div>
+  </main>
+</body>
+</html>
