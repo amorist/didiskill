@@ -32,7 +32,7 @@
 | [data-audience-mining](skills/data-audience-mining/SKILL.md) | 批量取评论、去噪、聚类，把需求变成选题库 | "大家在关心什么"" 下一批选题从哪来 " |
 | [data-low-fan-viral](skills/data-low-fan-viral/SKILL.md) | 按平台找低粉爆款：原生榜 / 一条直出 / 要补作者资料，逐档说清 | "找低粉爆款"" 小号怎么起量的 " |
 | [data-content-review](skills/data-content-review/SKILL.md) | 回采自己号的作品与互动数，建可比作品表，找出有效选题与形式 | "复盘一下这个月"" 哪条数据最好 " |
-| [amor-prose](skills/amor-prose/SKILL.md) | 按本人语气写中文、给中文稿去 AI 味：先保住舍不得改的那句，再删挡路的修饰；覆盖随笔、朋友圈、口播、产品体验、工作反馈 | "像我自己说的""别写得像 AI""帮我改一遍" |
+| [didi-prose](skills/didi-prose/SKILL.md) | 按本人语气写中文、给中文稿去 AI 味：先保住舍不得改的那句，再删挡路的修饰；覆盖随笔、朋友圈、口播、产品体验、工作反馈 | "像我自己说的""别写得像 AI""帮我改一遍" |
 | [kaloclip](skills/kaloclip/SKILL.md) | 商品链接或图片 → 脚本 → 成片，也能逐镜拆解参考视频（按 Kalo Credits 计费） | "做条带货视频"" 把这个视频拆成脚本 " |
 | [grok-bot-university](skills/grok-bot-university/SKILL.md) | Grok Bot 大学：官方 4 篇文章全文 + 21 门课程摘要，按角色给路径与推荐，可同步最新内容 | "Grok Bot 是什么""我该学什么" |
 | [monid-free-social](skills/monid-free-social/SKILL.md) | Monid 免费社媒（$0）：TikTok / Instagram / Reddit / YouTube 共 21 个端点——搜索、账号资料、作品列表、单条详情、评论、逐字稿，含 key 与额度查询 | "查本月 TikTok 爆款""这个 IG 账号怎么样""Reddit 在聊什么" |
@@ -199,7 +199,7 @@ didiskill/
     │   ├── SKILL.md
     │   ├── references/
     │   └── scripts/kb.py
-    ├── amor-prose/                # 按本人语气写中文 / 去 AI 味
+    ├── didi-prose/                # 按本人语气写中文 / 去 AI 味
     │   ├── SKILL.md
     │   └── references/            # DeepSeek 规范的 17 组示例读法
     ├── monid-free-social/         # Monid 免费社媒：21 个 $0 端点，共用 keys.py

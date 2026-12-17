@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.7.3"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.7.4"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -67,7 +67,7 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 | `kaloclip` | 商品链接或图片要做视频，或要拆解一条短视频 | 脚本、分镜、成片（按 credits 计）或逐镜拆解 | 未确认就消耗 credits；代替用户发布 |
 | `grok-bot-university` | "Grok Bot 是什么""怎么学""学哪门课""怎么拿认证"，或要最近更新的课程 | 基于官方原文的答案 + 链接、按角色的学习路径、课程推荐、同步后的本地缓存 | 代注册登录与代考；编造未公开内容与价格 |
 | `monid-free-social` | "查本月 TikTok 爆款""这个 IG 账号怎么样""Reddit 在聊什么""要这条视频的逐字稿"；不想付平台 API 费用的社媒取数 | 搜索/资料/作品/评论/逐字稿的结果表与原链接；先报额度余量 | LinkedIn 找人（走 people）；付费端点；绕过每日 200 次的硬上限 |
-| `amor-prose` | "像我自己说的""保留我的语气""别写得像 AI"，或要改一篇个人随笔 / 朋友圈 / 口播 / 产品体验 / 工作反馈 | 保住原话的成稿，或指到具体句子的点评与 2–3 个版本 | 编造没发生过的经历与细节；把猜测写成事实；追忆往事 |
+| `didi-prose` | "像我自己说的""保留我的语气""别写得像 AI"，或要改一篇个人随笔 / 朋友圈 / 口播 / 产品体验 / 工作反馈 | 保住原话的成稿，或指到具体句子的点评与 2–3 个版本 | 编造没发生过的经历与细节；把猜测写成事实；追忆往事 |
 | `photo-poem-blank` | 一张照片要做成填空小诗视频 | 1080×1440 竖版视频、封面、成品静帧 | 编造照片里没有的细节 |
 
 **电商**（3）

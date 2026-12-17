@@ -1,5 +1,5 @@
 {
-  "version": "0.7.3",
-  "notice": "新增 amor-prose：按本人语气写中文、给中文稿去 AI 味",
+  "version": "0.7.4",
+  "notice": "技能 amor-prose 更名 didi-prose",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }
