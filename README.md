@@ -118,7 +118,7 @@ MCP 客户端（Claude Code、Cursor 等）：
 npx -y skills add amorist/didiskill -g --all
 ```
 
-只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 18 个技能（17 个业务技能 + 调度台 `didi`），没有分类子目录）：
+只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 19 个技能（18 个业务技能 + 调度台 `didi`），没有分类子目录）：
 
 ```bash
 cp -R skills/* ~/.claude/skills/
