@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
-  "notice": "调用名改为 /didi（原 /didiskill）：调度台技能与插件名统一为 didi，仓库名仍为 didiskill",
+  "version": "0.7.1",
+  "notice": "新增 Monid 两个免费数据技能（社媒 21 端点 / 找人 4 端点）：登记在 README「仓库外」与调度台，代码不进本仓库",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

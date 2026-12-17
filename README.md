@@ -6,7 +6,7 @@
 - **电商**（3 个）：选品、报价与选品口径、TikTok Shop 数据查询。
 - **通用**（3 个）：取数底座、抖音开放 CLI、底迪介绍与合作。
 
-数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和敏感数据这两道门由你点头。不确定选哪个，先把问题丢给 `/didi`——它内置了 10 条常见场景链路。
+数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和敏感数据这两道门由你点头。不确定选哪个，先把问题丢给 `/didi`——它内置了 12 条常见场景链路。
 
 每个技能是一个独立文件夹，里面一份 `SKILL.md`。放进支持 Agent Skills 的客户端即可被自动发现。
 
@@ -43,11 +43,22 @@
 | [data-monetization](skills/data-monetization/SKILL.md) | 同量级报价中位数、可带货候选品与内容角度 | "我该报多少钱"" 带什么货 " |
 | [kalodata](skills/kalodata/SKILL.md) | KaloData 的 TikTok Shop 数据：商品/店铺/达人/视频/直播/类目榜单与趋势、以图搜品 | "查 TikTok 卖得最好的品"" 这个达人的 GMV " |
 
+### 仓库外（按路径引用）
+
+Monid 两个免费数据技能直连官方 API，key 只落本机、代码不进本仓库，已装在本机 `~/.agents/skills/`。这里只登记用途与路径，不进 `skills/`、不进插件清单：
+
+| 技能 | 用途 | 什么时候用 |
+| --- | --- | --- |
+| `monid-free-social`（`~/.agents/skills/monid-free-social/`） | Monid 免费社媒：TikTok / Instagram / Reddit / YouTube 共 21 个 $0 端点——搜索、账号资料、作品列表、单条详情、评论、逐字稿 | "查本月 TikTok 爆款""这个 IG 账号怎么样""Reddit 在聊什么" |
+| `monid-free-people`（`~/.agents/skills/monid-free-people/`） | Monid 免费找人：按职位/公司/地点搜人、一句话描述找人、领英完整资料、工作邮箱，共 4 个 $0 端点 | "找某公司某岗位的负责人""补一批工作邮箱" |
+
+两个技能共用一份 key（`~/.didiskill/keys/monid.env`），额度分别是社媒四平台共用 200 次/天、找人每端点 30 次/天，都可用 `python3 scripts/monid.py quota` 查余量。
+
 `data-service` 里的 [能力速查](skills/data-service/references/capabilities.md) 覆盖社媒、全网搜索与核验族常用的能力 id、必填参数和计价档；[接入说明](skills/data-service/references/access.md) 有三个入口的请求示例与错误处理表。
 
 ## 场景链路
 
-`/didi` 里预排了 10 条，挑一条再按你手上已有的东西删步骤：
+`/didi` 里预排了 12 条，挑一条再按你手上已有的东西删步骤：
 
 | 场景 | 链路 |
 | --- | --- |
@@ -61,6 +72,8 @@
 | 装工具 | douyin-open-cli 单跑 |
 | 自我介绍与合作 | didi-intro 单跑（介绍 → 选档 → 海报） |
 | 学 Grok Bot | grok-bot-university 单跑（查缓存 → 同步 → 给路径） |
+| 社媒免费取数 | monid-free-social 单跑（查 key → 查额度 → 搜索 → 只精读要看的几条） |
+| 免费找人补邮箱 | monid-free-people 单跑（搜人 → 核 company → 只给要联系的人补邮箱） |
 
 每条链路都写明了每一步交出什么、在哪必须停下来问你（付费、敏感数据、发布）。链路最多四步，超出就拆成两轮。
 
@@ -206,6 +219,7 @@ didiskill/
 - **场景链路**：新套路先在 `skills/didi/SKILL.md` 的「场景链路」里加一条，写清顺序、交接物和必须停下的点，最多四步。
 - **key**：一律走 `keys.py`，只写 `~/.didiskill/keys/*.env`；`shared/keys.py` 改动后同步三份副本。
 - **能力与价格**：技能里给的是"常用起点 + 量级"，调用前以 `data_list_capabilities` / `dataGateway__list_scenes` 的现值为准；改能力只改 `skills/data-service/references/capabilities.md` 一处。
+- **仓库外技能**：Monid 两个免费数据技能（以及私人/付费网关类技能）按约定留在 `~/.agents/skills/`，不在 `skills/`、不进 `marketplace.json`；新增或改动时同步本文件「仓库外」表与调度台的对应小节。
 - **升级**：改完同步 `VERSION`、`UPDATE.json`、`marketplace.json` 的版本号；三者不一致时以 `VERSION` 为准。
 
 ## 许可证

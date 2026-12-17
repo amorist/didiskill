@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.7.0"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.7.1"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -75,6 +75,15 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 | `data-monetization` | "我该报多少钱""带什么货""选品怎么选" | 同量级报价中位数、候选品、内容角度 | 保证成交或收益 |
 | `kalodata` | 查 TikTok Shop 商品/店铺/达人/视频/直播/类目数据 | 榜单与趋势数据（需要 KaloData key） | 非 TikTok 平台；没 key 时估算数据 |
 
+**仓库外**（2，按路径引用，不在 `marketplace.json`）
+
+| 技能 | 接到什么 | 交出什么 | 不承担 |
+| --- | --- | --- | --- |
+| `monid-free-social` | "查本月 TikTok 爆款""这个 IG 账号怎么样""Reddit 在聊什么""要这条视频的逐字稿"；不想付平台 API 费用的社媒取数 | 搜索/资料/作品/评论/逐字稿的结果表与原链接；先报额度余量 | LinkedIn 找人；付费端点；绕过每日 200 次的硬上限 |
+| `monid-free-people` | "找某公司某岗位的负责人""一句话描述我要的人""补一批工作邮箱" | 候选名单、领英资料、工作邮箱（标明是否验证） | 手机号与个人邮箱；整页导出联系方式；绕过每端点 30 次/天 |
+
+这两个技能装在本机 `~/.agents/skills/<name>/`，`list-skills.py` 不会列出它们。用户提到社媒或找人取数时，先看该目录是否存在：不存在就直接说没装、给出 `cp -R` 的装法，不要拿 `data-service` 硬凑。两者共用 `~/.didiskill/keys/monid.env`，key 未配置时先引导去 app.monid.ai 建。
+
 三条贯穿全部数据技能的硬规则，任何组合都不能跳：
 
 1. 先经 `data-service` 完成报价与授权，再取数；用户没确认付费，不发起计费调用。
@@ -123,6 +132,14 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 **10. 学 Grok Bot** —— "Grok Bot 是什么""我该从哪学""有没有新课"
 `grok-bot-university` 单跑：`kb.py search` 查缓存 → 命中就读原文回答，未命中或过期先 `sync` → 按角色给路径与 1 主 1 备课程 → 说明课程正文要登录
 停：不代注册登录与代考；公开页没有的细节不编，直接说"要登录才能看"。
+
+**11. 社媒免费取数** —— "查本月 TikTok 爆款""这个 IG 账号怎么样""Reddit 在聊什么"
+`monid-free-social` 单跑：`keys.py check monid` → `monid.py quota` 报余量 → `search` 一次拿列表 → 只对真要看的那几条调 `profile` / `video` / `transcript`
+停：额度快满先报剩余再问要不要继续；`instagram/posts` 异步约 1 分钟，别重复发；404 是空结果，不当结论。
+
+**12. 免费找人补邮箱** —— "找某公司某岗位的负责人""补一批工作邮箱"
+`monid-free-people` 单跑：`linkedin/search` 拿 10 人 → 人工核 `company` 是否对得上 → 只挑 3–5 人跑 `people/enrich` 拿邮箱
+停：邮箱端点没找到也计额度，跑之前先说清；只给用户明确要的那几个人，不整页导出、不转发第三方。
 
 挑链路时先看用户手上已有什么（已有对标账号就跳过第 1 步），再看终点要什么（只要数据就不要接创作技能）。链路里出现两种合理解法、结果性质不同时说明取舍让用户选。
 
