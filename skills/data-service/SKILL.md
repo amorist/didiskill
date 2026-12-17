@@ -24,6 +24,13 @@ python3 <本技能目录>/scripts/keys.py check parrot
 - 不要请用户把凭证粘进对话，也不要写进 SKILL.md、README、脚本或提交记录。
 - 用 MCP 接入时，凭证放在客户端配置的 `headers.Authorization` 里；用环境变量 `PARROT_DATA_TOKEN` 时 `check` 会显示「已通过环境变量提供」。
 - 导出方式与 kalodata 一致：`set -a; . ~/.didiskill/keys/parrot.env; set +a`。
+## 账号与家族授权
+
+- **一份账号、一把凭证。** 同仓库九个数据技能（`data-competitor-discovery`、`data-viral-teardown`、`data-trend-radar`、`data-audience-mining`、`data-low-fan-viral`、`data-content-review`、`data-monetization`、`data-product-selection` 加上本技能）共用同一个鹦鹉 AI 数据服务账号和同一把 `Bearer`，都存在 `~/.didiskill/keys/parrot.env`；不要为某个技能另建一把。
+- **凭证按家族授权。** `social`（社交内容、账号与热榜）、`commerce`（货架电商）、`search`（全网搜索）、`review`（点评口碑）各是一族，另有权能类家族；缺哪一族就去「接入与凭证」开哪一族。
+- **目录只回有权的家族。** 没开的家族在 `data_list_capabilities` / `?search=` 里根本不会出现，调用也会被拒。所以"搜不到小红书"多半不是 id 错，而是 `social` 没开。
+- **遇到家族没开时**：直说缺哪一族、去哪里开，不换 id、不换入口、不拿另一族的读数顶替，也不代用户授权。
+- **族内再按平台与单价分层**（见 `references/capabilities.md` 的国内平台价格分层）：同一个结论先用便宜档交叉，确认要投入再打贵档。
 
 ## 先选入口
 

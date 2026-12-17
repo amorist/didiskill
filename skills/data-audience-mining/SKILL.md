@@ -46,7 +46,15 @@ metadata:
 
 * 抖音楼中楼：`social.douyin.comment_replies.comments`；小红书：`social.xiaohongshu.sub_comments.comments`（`{ url, comment_id }`）；知乎：`social.zhihu.comment_replies.comments`。
 
-* 公众号：`social.wechat_oa.article_comments.comments`；论坛：`search.forum`（`{ q }`）。
+* 公众号：`social.wechat_oa.article_comments.comments`（`{ url }`，≈¥0.045/页）；论坛：`search.forum`（`{ q }`）。
+
+* B 站：`social.bilibili.comments`（`{ url }`）+ `social.bilibili.comment_replies.comments`（`{ url, comment_id }`）；长视频的评论更接近"用过的经验"，比短视频的短评信息密度高。
+
+* 微博：`social.weibo.comments`（`{ url }`）+ `social.weibo.reposts.list`（`{ url }`）—— 转发语里常有"我也遇到过"，是需求最直接的表达。
+
+* 快手：`social.kuaishou.comments`（`{ url }`，≈¥0.011/页，比抖音贵一倍多），只在确定这个人群是目标用户时取。
+
+* 豆瓣：`social.douban.comments`（`{ url }`，讨论帖 / 短评）比长评便宜得多；`social.douban.reviews.comments`（≈¥0.16）只用来读整篇长评。
 
 **只对高赞评论展开楼中楼**：一条 200 赞的追问下面常有三层讨论，一条 2 赞的不值得。
 

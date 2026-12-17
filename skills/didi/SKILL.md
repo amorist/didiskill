@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.7.4"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.7.5"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。

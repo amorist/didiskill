@@ -34,6 +34,17 @@ metadata:
 
 - `social.xiaohongshu.search_users.search`，`params: { keyword, follower_range, user_type }`。注意它的粉丝档与抖音不同：`under_100` / `100_to_1k` / `1k_to_10k` / `10k_to_100k` / `over_100k`。
 
+其它国内平台（账号入口各不相同，别套抖音那套）：
+
+| 平台 | 圈号入口 | 再查什么 | 注意 |
+| --- | --- | --- | --- |
+| B 站 | `social.bilibili.user_search.search`（`keyword`） | `social.bilibili.profile.detail`（`user_id` 传数字 mid）、`social.bilibili.user_posts.list`、`social.bilibili.followers.list` 拿精确粉丝 | 便宜档，一个赛道词多搜几个同义词也不心疼 |
+| 微博 | `social.weibo.user_search.search` | `social.weibo.user_about.list`（认证 / 简介）、`social.weibo.user_posts.list`、要看他怎么讲某个话题用 `social.weibo.user_post_search.search`（`user_id` + `keyword`） | 便宜档；粉丝数部分行不回，缺了补资料 |
+| 知乎 | `social.zhihu.user_search.search` | `social.zhihu.profile.detail`（传 `url`，不是 id）、`social.zhihu.user_articles.list` | 资料入口只收 `url`；回答型账号看"赞 / 评论比"不看粉丝 |
+| 快手 | `social.kuaishou.user_search.search`，或用 `social.kuaishou.search` 按内容反查作者 | `social.kuaishou.user_posts.list`（`user_id`） | 搜索是贵档（≈¥0.054），先定准赛道词再打 |
+| 公众号 | `social.wechat_oa.account_search.search`（≈¥0.107，最贵） | `social.wechat_oa.account_profile.detail`、`account_articles.list`；怀疑是矩阵号时用 `account_principal.detail` 看认证主体是否同一家 | 同名号多，认 `gh_` 原始 ID；先搜文章再顺作者找号更省 |
+| 抖音补充 | `social.douyin.billboard_account_search.search`（热点宝账号搜索，按赛道） | `social.douyin.user_overview.list`（作者一览）、`social.douyin.profile_by_id.detail`（只有数字 UID 时） | 比达人搜索更贴"这个赛道谁在起量"，同价 |
+
 内容反查（两个平台都适用，常常比账号搜索更准）：
 
 - 先用 `social.douyin.search`（`sort: most_liked`）或 `social.xiaohongshu.search`（`sort: most_liked`，`date_range: last_30_days`）拉一页高互动内容，再按 `author` 聚合，出现两次以上的作者就是这一轮的强候选。
@@ -48,6 +59,7 @@ metadata:
 - `social.douyin.creator_trend.list`（`user_id`）：涨粉趋势，判断是稳涨还是一次性爆。
 - `social.douyin.creator_audience.detail`（`user_id`，`dimension` 可选 `device_price_band` / `gender` / `age` / `province`）：粉丝画像，看人群与你的目标是否重合。
 - 小红书：`social.xiaohongshu.user_posts.list`（`user_id`）+ `social.xiaohongshu.note.detail`（挑 2 条代表作看正文与话题）。
+- 其它平台按上表补资料 + 作品 + 粉丝数。**「同类对比 / 涨粉趋势 / 粉丝画像」只有抖音有**，B 站、微博、知乎、快手只能自己按作品行算中位互动与更新频率，别硬套抖音的三个 id。
 
 ### 3. 打分
 

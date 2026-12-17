@@ -1,6 +1,6 @@
 ---
 name: data-viral-teardown
-description: 把一条爆款内容拆成可复用的零件 —— 取正文 / 图集 / 话题、口播文稿、弹幕、评论反馈与封面同族，输出选题角度、钩子、结构骨架和可复写建议。用户丢来一条链接说"这条为什么火""帮我拆一下""照着写一条"时使用。取数前先读 data-service 的授权规则。
+description: 把抖音 / 小红书 / B 站 / 微博 / 知乎 / 公众号 / 快手 / 豆瓣的一条爆款内容拆成可复用的零件 —— 取正文 / 图集 / 话题、口播文稿、弹幕、评论反馈与封面同族，输出选题角度、钩子、结构骨架和可复写建议。用户丢来一条链接说"这条为什么火""帮我拆一下""照着写一条"时使用。取数前先读 data-service 的授权规则。
 metadata:
   didiskill-handoff:
     - "接到：一条具体作品链接；只给关键词时先取候选让用户挑一条"
@@ -29,6 +29,11 @@ metadata:
 - 小红书：`social.xiaohongshu.note.detail`，`params: { url }`。拿标题、正文、图集、话题、互动数。
 - 抖音：`social.douyin.video.detail`，`params: { url }`。拿文案、时长、音乐、互动数。
 - B 站：`social.bilibili.video.detail`，`params: { url }`。
+- 微博：`social.weibo.post_detail.detail`（`{ url }`，正文 + 转发链）；视频另走 `social.weibo.video.detail`。
+- 知乎：`social.zhihu.content_detail.detail`（`{ url }`）；如果是"一个问题下的高赞回答"，先用 `social.zhihu.question_answers.list`（`{ url: 问题链接 }`）定位那一条。
+- 公众号：`social.wechat_oa.article_detail.detail`（`{ url }`）；传播数据另走 `social.wechat_oa.article_metrics.detail`。
+- 快手：`social.kuaishou.detail`（`{ url }`）；小红书视频笔记用 `social.xiaohongshu.video.detail`，不要用 `note.detail` 硬取。
+- 豆瓣：`social.douban.comments`（短评 / 讨论，≈¥0.009）或 `social.douban.reviews.comments`（长评，≈¥0.16，只有真要读全文才打）。
 
 详情缺字段（长文被截、图集只给部分）时，用 `search.read`（`params: { url }`）抓原页正文补一次。
 
@@ -41,6 +46,11 @@ metadata:
 
 - 评论：`social.xiaohongshu.comments` / `social.douyin.comments`（`{ url }`，可带 `sort: most_liked`）。取 1 页就够，看**高赞前 10 条**：他们在补充什么、反驳什么、问什么。
 - 弹幕：`social.bilibili.danmaku.list`（`{ url }`）。弹幕看的是"哪一秒观众有反应"，比评论更贴节奏。
+- B 站：`social.bilibili.comments`（`{ url }`）+ `social.bilibili.comment_replies.comments`（`{ url, comment_id }`）；弹幕照旧走 `danmaku.list`，看"第几秒有反应"。
+- 微博：`social.weibo.comments`（`{ url }`）+ `social.weibo.reposts.list`（`{ url }`）—— **转发语常常比评论更像真实态度**，带情绪的二创多在这一层。
+- 知乎：`social.zhihu.content_comments.comments`（`{ url }`）+ `social.zhihu.comment_replies.comments`（`{ url, comment_id }`）。
+- 公众号：`social.wechat_oa.article_comments.comments`（`{ url }`，≈¥0.045/页）；留言偏长，取一页就够。
+- 快手：`social.kuaishou.comments`（`{ url }`，≈¥0.011/页）。
 - 楼中楼只在某条高赞评论明显是争议中心时展开一次（`social.xiaohongshu.sub_comments.comments`，`{ url, comment_id }`）。
 
 ### 4. 视觉与同族

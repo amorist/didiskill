@@ -27,11 +27,33 @@
 | `social.bilibili.video.detail` | 视频详情 | `url` | ≈¥0.004/次 |
 | `social.bilibili.transcript` | 字幕文稿 | `url` | ≈¥0.004/次 |
 | `social.bilibili.danmaku.list` | 第一分 P 弹幕 | `url` | ≈¥0.004/次 |
+| `social.bilibili.comments` | B 站评论（热评在前） | `url` | ≈¥0.004/页 |
+| `social.bilibili.comment_replies.comments` | B 站楼中楼 | `url` + `comment_id` | ≈¥0.004/页 |
+| `social.bilibili.video_parts.list` | 视频分 P 列表 | `url` | ≈¥0.004/次 |
+| `social.xiaohongshu.video.detail` | 小红书视频笔记详情 | `url` | ≈¥0.037/次 |
+| `social.kuaishou.search` | 快手搜索（**贵档**） | `keyword` | ≈¥0.054/次 |
+| `social.kuaishou.detail` | 快手视频详情 | `url` | ≈¥0.005/次 |
+| `social.kuaishou.comments` | 快手评论 | `url` | ≈¥0.011/页 |
+| `social.douban.search` | 豆瓣搜索 | `keyword` | ≈¥0.009/次 |
+| `social.douban.comments` | 豆瓣短评 / 讨论 | `url` | ≈¥0.009/页 |
+| `social.douban.reviews.comments` | 豆瓣长评（**最贵一档**） | `url` | ≈¥0.16/次 |
 | `social.weibo.search` | 微博搜索 | `keyword` | ≈¥0.005/11 条 |
+| `social.weibo.post_detail.detail` | 微博正文 / 转发链 | `url` | ≈¥0.005/次 |
+| `social.weibo.video.detail` | 微博视频详情 | `url` | ≈¥0.005/次 |
+| `social.weibo.comments` | 微博评论 | `url` | ≈¥0.004/页 |
+| `social.weibo.comment_replies.comments` | 微博楼中楼 | `comment_id` | ≈¥0.005/页 |
+| `social.weibo.reposts.list` | 转发列表（看二次传播怎么说） | `url` | ≈¥0.005/页 |
 | `social.zhihu.search` | 知乎搜索 | `keyword` | ≈¥0.005/20 条 |
+| `social.zhihu.content_detail.detail` | 回答 / 文章正文 | `url` | ≈¥0.004/次 |
+| `social.zhihu.question_answers.list` | 问题下的回答 | `url` | ≈¥0.005/页 |
+| `social.zhihu.content_comments.comments` | 回答 / 文章评论 | `url` | ≈¥0.004/页 |
+| `social.zhihu.comment_replies.comments` | 知乎评论回复 | `url` + `comment_id` | ≈¥0.004/页 |
 | `social.wechat_oa.article_search.search` | 公众号文章搜索 | `keyword` | ≈¥0.037/次 |
 | `social.wechat_oa.account_articles.list` | 公众号历史文章 | `account`（微信号 / `gh_` ID） | ≈¥0.037/页 |
 | `social.wechat_oa.article_metrics.detail` | 单篇传播数据 | `url` | ≈¥0.037/次 |
+| `social.wechat_oa.article_detail.detail` | 公众号正文（详情取不全时补一次） | `url` | ≈¥0.037/次 |
+| `social.wechat_oa.article_comments.comments` | 公众号文章评论 | `url` | ≈¥0.045/页 |
+| `social.wechat_oa.comment_replies.comments` | 公众号评论回复 | `url` + `comment_id` | ≈¥0.045/页 |
 
 > 公众号与小红书是「贵档」（≈¥0.037/次），抖音 / B 站 / 微博 / 知乎 / YouTube 是「便宜档」。同一个结论优先用便宜档交叉验证，只有必须时才打贵档。
 
@@ -56,7 +78,9 @@
 | `social.douyin.user_posts.list` | 账号作品列表 | `user_id`（`since` / `until` 可选，翻页不按 `since` 过滤） | ≈¥0.004/页 |
 | `social.douyin.posts_batch.list` | 多作品一次补数 | `urls`（最多 20 条，按个计费） | ≈¥0.004/条 |
 | `social.douyin.post_history.list` | 单条作品的赞 / 评 / 享历史快照 | `url`（视频 ID 或链接，不收短链） | ≈¥0.005/次 |
+| `social.bilibili.user_search.search` | B 站账号搜索（按昵称 / 关键词） | `keyword` | ≈¥0.004/次 |
 | `social.bilibili.profile.detail` | UP 主资料 | `user_id`（数字 mid） | ≈¥0.004/次 |
+| `social.bilibili.followers.list` | B 站粉丝数（精确值） | `user_id` | ≈¥0.004/次 |
 | `social.bilibili.user_posts.list` | UP 主作品列表 | `user_id` | ≈¥0.004/页 |
 | `social.kuaishou.user_posts.list` | 快手作品列表 | `user_id` | ≈¥0.004/页 |
 | `social.youtube.profile.detail` | 频道资料 | `url`（频道 URL） | ≈¥0.004/次 |
@@ -64,11 +88,29 @@
 | `social.youtube.shorts.list` | 频道 Shorts | `username`（handle，可带 @） | ≈¥0.004/10 条 |
 | `social.instagram.profile.detail` | IG 账号资料 | `username` | ≈¥0.004/次 |
 | `social.instagram.user_posts.list` | IG 帖子列表（异步） | `username` | ≈¥0.004/30 条 |
+| `social.weibo.user_search.search` | 微博账号搜索 | `keyword` | ≈¥0.005/次 |
+| `social.weibo.user_about.list` | 微博详细资料（认证 / 简介 / 关注数） | `user_id` | ≈¥0.005/次 |
+| `social.weibo.user_post_search.search` | 在某人的微博里搜关键词 | `user_id` + `keyword` | ≈¥0.005/次 |
+| `social.zhihu.user_search.search` | 知乎账号搜索 | `keyword` | ≈¥0.005/次 |
+| `social.zhihu.user_articles.list` | 知乎用户文章 / 回答列表 | `url` | ≈¥0.004/页 |
+| `social.kuaishou.user_search.search` | 快手账号搜索（**贵档**） | `keyword` | ≈¥0.054/次 |
+| `social.douyin.profile_by_id.detail` | 按数字 UID 查主页（只有抖音号、没有 secUid 时） | `uid` | ≈¥0.004/次 |
+| `social.douyin.user_overview.list` | 作者一览（粉丝 / 作品 / 近期表现汇总） | `user_id` | ≈¥0.011/次 |
+| `social.douyin.billboard_account_search.search` | 热点宝账号搜索（按赛道找号） | `keyword` | ≈¥0.005/次 |
+| `social.wechat_oa.account_principal.detail` | 公众号认证主体（判断矩阵号同属一家） | `account` | ≈¥0.037/次 |
 | `social.wechat_oa.account_search.search` | 公众号搜索 | `keyword` | ≈¥0.1/20 个 |
 | `social.wechat_oa.account_profile.detail` | 公众号资料 | `account`（微信号 / `gh_` ID） | ≈¥0.05/次 |
 | `social.wechat_oa.account_articles.list` | 公众号历史文章 | `account` | ≈¥0.05/30 篇 |
 | `social.wechat_oa.account_today_articles.list` | 公众号当日文章 | `account` | ≈¥0.05/次 |
 | `social.wechat_oa.article_metrics.detail` | 单篇传播数据（阅读/在看/点赞） | `url` | ≈¥0.037/次 |
+
+国内平台的价差比海外大，同一条结论先挑便宜档验证：
+
+- **便宜档（≈¥0.004–0.011）**：抖音、B 站、知乎、微博、豆瓣短评、快手视频详情。
+- **贵档（≈¥0.037–0.11）**：小红书全部（¥0.037）、公众号（¥0.037–0.107）、快手搜索与账号搜索（¥0.054）、抖音话题搜索（¥0.104）、小红书蒲公英广场（¥0.107）。
+- **最贵（¥0.16）**：豆瓣长评 `social.douban.reviews.comments`，只有真要读整篇影评 / 书评时才打。
+
+「账号对标」最贵的一笔通常是账号搜索本身：先拿便宜的搜索结果页按 author 聚合，再对 3–5 个号查资料，比直接批量搜号省一半以上。
 
 ## 电商与选品
 
@@ -116,6 +158,19 @@
 | `social.douyin.billboard_high_completion.list` | 热点宝高完播率榜 | — | ≈¥0.005/页 |
 | `social.xiaohongshu.pgy_content_square.list` | 蒲公英内容广场（按热度排，带作者粉丝数，最多 100 条） | `keyword` | ≈¥0.107/页 |
 | `social.weibo.trending.list` | 微博热搜 | — | 便宜档 |
+| `social.weibo.trending_boards.list` | 微博热搜榜单列表（多榜入口） | — | ≈¥0.005/次 |
+| `social.weibo.popular_posts.list` | 微博热门微博榜 | — | ≈¥0.005/次 |
+| `social.zhihu.hot_list.list` | 知乎热榜 | — | ≈¥0.005/次 |
+| `social.bilibili.popular.list` | B 站热门作品 | — | ≈¥0.005/次 |
+| `social.kuaishou.trending.list` | 快手热榜 | — | ≈¥0.005/次 |
+| `social.kuaishou.hot_boards.list` | 快手热点榜（多榜） | — | ≈¥0.005/次 |
+| `social.kuaishou.hot_person_board.list` | 快手热搜人物榜 | — | ≈¥0.005/次 |
+| `social.douyin.billboard_rise_list.list` | 热点宝上升热点榜（找刚起量的） | — | ≈¥0.005/页 |
+| `social.douyin.billboard_search_hot.search` | 热点宝搜索热榜（看有没有人在搜） | `keyword` | ≈¥0.005/页 |
+| `social.douyin.billboard_topic_hot.list` | 热点宝话题热榜 | — | ≈¥0.005/页 |
+| `social.douyin.billboard_challenge_hot.list` | 热点宝挑战热榜 | — | ≈¥0.005/页 |
+| `social.zhihu.search_suggest.search` | 知乎联想词（**便宜档**的需求侧读数） | `keyword` | ≈¥0.004/次 |
+| `social.douyin.search_suggest.search` | 抖音联想词（**贵档**，≈¥0.054） | `keyword` | ≈¥0.054/次 |
 | `social.twitter.trending.list` | X / Twitter 趋势 | — | 便宜档 |
 | `social.wechat_oa.wechat_index.list` | 微信指数（相对值） | `keyword` | ≈¥0.037/次 |
 | `social.wechat_oa.search_suggestions.search` | 微信搜索联想词 | `keyword` | ≈¥0.037/次 |

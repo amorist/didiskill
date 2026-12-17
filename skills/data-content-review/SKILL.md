@@ -40,6 +40,7 @@ metadata:
 - 小红书：`social.xiaohongshu.user_posts.list`，`params: { user_id }`（每页 20 条）。
 - B 站：`social.bilibili.user_posts.list`，`params: { user_id }`（`mid`，每页 20，最多 50）。
 - 快手：`social.kuaishou.user_posts.list`，`params: { user_id }`。
+- 微博：`social.weibo.user_posts.list`，`params: { user_id }`；只想看某条线的内容用 `social.weibo.user_post_search.search`（`user_id` + `keyword`）。
 - YouTube：`social.youtube.user_posts.list`，`params: { url }`（频道 URL，`since` / `sort` 可选）。它**不翻页**，单次默认 10、最多 50 条，要看更早的用 `since` 收窗；Shorts 走 `social.youtube.shorts.list`，参数是 `username`（频道 handle，可带 @，**不收** `/channel/UC…` URL）。
 - Instagram：`social.instagram.user_posts.list`，`params: { username }` —— **它是异步的**，会回 `jobId`，用 `data_wait_job` 等它跑完再取行。
 - 公众号：`social.wechat_oa.account_articles.list`，`params: { account }`（一页 10 次群发，一次群发可能几篇）；只想看今天发了什么用 `social.wechat_oa.account_today_articles.list`。`account` 传全名只认唯一精确匹配，重名会 422 且不扣费 —— 这时先用 `social.wechat_oa.account_search.search` 拿 `gh_` 原始 ID。
