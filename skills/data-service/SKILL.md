@@ -50,7 +50,7 @@ python3 <本技能目录>/scripts/keys.py check parrot
 
 
 
-1. **发现。** 按意图搜能力，不按印象编 id。桌面用 `list_scenes`（回执带 `sceneSlug`，调用时要一起传）；MCP 用 `data_list_capabilities`（可带 `search` / `family`）；REST 用 `?search=`。只挑 `lifecycle=stable` 且 `availability=enabled` 的能力。
+1. **发现。** 按意图搜能力，不按印象编 id。桌面用 `list_scenes`（回执带 `sceneSlug`，调用时要一起传）；MCP 用 `data_list_capabilities`（可带 `search` / `family`）；REST 用 `?search=`。只挑 `lifecycle=stable` 且 `availability=enabled` 的能力。目录里的 id 就是唯一口径：同一平台存在新旧两种写法时（如 `social.<平台>.profile.detail` 与省略动作段的 `social.<平台>.detail`），以搜索返回的那条为准，本仓库示例只示范形状，不要拿它硬拼。
 
 2. **报价。** 读它的 `paramsSchema`、`pricing`、`sensitivity`，把三件事说清楚：查什么范围、怎么计价（按次 / 按行，每多少行一个单位）、这次最多花多少。
 

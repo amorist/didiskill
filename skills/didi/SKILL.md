@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.7.5"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.7.6"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -134,6 +134,26 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 **12. 免费找人补邮箱** —— "找某公司某岗位的负责人""补一批工作邮箱"
 `monid-free-people` 单跑：`linkedin/search` 拿 10 人 → 人工核 `company` 是否对得上 → 只挑 3–5 人跑 `people/enrich` 拿邮箱
 停：邮箱端点没找到也计额度，跑之前先说清；只给用户明确要的那几个人，不整页导出、不转发第三方。
+
+**13. 国内三平台对标** —— "抖音、小红书、B 站各找几个对标"
+`data-competitor-discovery`：抖音先 `creator_search`（≈¥0.004/20 个）圈 15–20 → 小红书用笔记搜索按 author 聚合 → B 站 `user_search` 补 3–5 个 → 合并去重，按同一把尺打分
+停：三个平台粉丝口径不同，不直接比绝对值，每个平台各出一张表；先问清主战场是哪个平台。
+
+**14. 一条爆款跨平台扩散** —— "这条在别的平台火不火""还能不能跟"
+`data-viral-teardown` 拆主平台正文/文稿 → 微博 `social.weibo.reposts.list` + `comments` 看二次传播话术 → B 站 `social.bilibili.comments` 看中长视频侧怎么复述 → 判断"仍在扩散 / 已到尾声"
+停：跨平台多是"同题不同作者"，先核对文案或画面再认定是同一条；量级不能跨平台换算。
+
+**15. 公众号矩阵识别** —— "这几个号是不是一家""谁在同一个盘子"
+`social.wechat_oa.account_search.search` 定号 → `social.wechat_oa.account_principal.detail` 比认证主体 → `account_articles.list` 看发文节奏是否互推 → 挑 2 篇 `article_metrics.detail` 看传播
+停：账号搜索 ¥0.107/次，先确认要查几个；主体相同只写"同主体"，不推断同一团队运营。
+
+**16. 低粉爆款跨平台复验** —— "这个低粉爆款是真的吗""能不能照做"
+`social.douyin.billboard_low_fan_explosion.list` 取候选 → B 站 `followers.list` / 微博 `user_about.list` / 快手按搜索抽样补作者粉丝 → 看同题是否只在抖音起量
+停：各平台推荐机制不同，B 站没起量不代表选题不行；结论按平台分开写，不合并成一个"爆款"。
+
+**17. 竞品需求缺口** —— "对手满足了什么、还缺什么"
+`data-competitor-discovery` 圈 3 个对标 → `data-viral-teardown` 拆各自最近 3 条 → `data-audience-mining` 取高赞评论与回复 → 输出"已被满足 / 反复被问 / 没人做"三列
+停：评论里的"求链接""求同款"不算需求；写清样本量（N 条评论 / M 条内容），不把频次当比例。
 
 挑链路时先看用户手上已有什么（已有对标账号就跳过第 1 步），再看终点要什么（只要数据就不要接创作技能）。链路里出现两种合理解法、结果性质不同时说明取舍让用户选。
 

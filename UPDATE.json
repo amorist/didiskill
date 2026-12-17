@@ -1,5 +1,5 @@
 {
-  "version": "0.7.5",
-  "notice": "内容能力补齐国内平台（抖音/小红书/B站/微博/知乎/快手/豆瓣/公众号），并写清账号与家族授权",
+  "version": "0.7.6",
+  "notice": "补齐视频号真实能力与贵档提示、快手低粉替代口径、微博粉丝回退顺序；新增 5 条国内场景链路",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

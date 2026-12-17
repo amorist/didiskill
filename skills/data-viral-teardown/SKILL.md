@@ -34,6 +34,7 @@ metadata:
 - 公众号：`social.wechat_oa.article_detail.detail`（`{ url }`）；传播数据另走 `social.wechat_oa.article_metrics.detail`。
 - 快手：`social.kuaishou.detail`（`{ url }`）；小红书视频笔记用 `social.xiaohongshu.video.detail`，不要用 `note.detail` 硬取。
 - 豆瓣：`social.douban.comments`（短评 / 讨论，≈¥0.009）或 `social.douban.reviews.comments`（长评，≈¥0.16，只有真要读全文才打）。
+- 视频号：`social.wechat_channels.video.detail`（`{ object_id }`，≈¥0.046），评论走 `social.wechat_channels.comments`（≈¥0.054/页）。视频号没有文稿能力，口播要自己听。
 
 详情缺字段（长文被截、图集只给部分）时，用 `search.read`（`params: { url }`）抓原页正文补一次。
 

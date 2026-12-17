@@ -2,7 +2,7 @@
 
 三条使用规则：
 
-1. **id 以目录现值为准。** 同平台里多个动作归到同一个动词时，id 会带动作段（`social.xiaohongshu.note.detail`、`social.douyin.video.detail`），所以不要拿「平台 + 动词」直拼。下表是常用起点，调用前用 `data_list_capabilities` / `data_describe_capability` 核一遍。
+1. **id 以目录现值为准，别按字面拼。** 同一平台有多个动作落到同一个动词时，id 会带动作段（`social.xiaohongshu.note.detail`、`social.douyin.user_posts.list`）；只有一种动作时省略（`social.douyin.trending.list`、`social.bilibili.comments`）。老库里可能还留着省略动作段的写法（如 `social.<平台>.detail`），第一次调用前用 `data_list_capabilities` 搜 `profile` / `detail`，**以返回的 id 为准**，搜不到就说明这一族没开，不要凭印象补。 同平台里多个动作归到同一个动词时，id 会带动作段（`social.xiaohongshu.note.detail`、`social.douyin.video.detail`），所以不要拿「平台 + 动词」直拼。下表是常用起点，调用前用 `data_list_capabilities` / `data_describe_capability` 核一遍。
 2. **价格只是量级**（人民币，单次），随汇率与上游调价变动；`per_row` 的能力会随 `limit` 放大，报价以目录里的 `pricing` 为准。
 3. **只列常用**。社交目录本身有八百多条（含快手、Instagram、TikTok、YouTube、Twitter、Reddit、点评、电商、招聘等），要哪个平台按 `family` / `search` 现查。
 
@@ -34,6 +34,9 @@
 | `social.kuaishou.search` | 快手搜索（**贵档**） | `keyword` | ≈¥0.054/次 |
 | `social.kuaishou.detail` | 快手视频详情 | `url` | ≈¥0.005/次 |
 | `social.kuaishou.comments` | 快手评论 | `url` | ≈¥0.011/页 |
+| `social.wechat_channels.search` | 视频号搜索（**超贵**，¥0.40/次） | `keyword` | ≈¥0.40/次 |
+| `social.wechat_channels.video.detail` | 视频号视频详情 | `object_id` | ≈¥0.046/次 |
+| `social.wechat_channels.comments` | 视频号评论 | `object_id` | ≈¥0.054/页 |
 | `social.douban.search` | 豆瓣搜索 | `keyword` | ≈¥0.009/次 |
 | `social.douban.comments` | 豆瓣短评 / 讨论 | `url` | ≈¥0.009/页 |
 | `social.douban.reviews.comments` | 豆瓣长评（**最贵一档**） | `url` | ≈¥0.16/次 |
@@ -98,6 +101,8 @@
 | `social.douyin.user_overview.list` | 作者一览（粉丝 / 作品 / 近期表现汇总） | `user_id` | ≈¥0.011/次 |
 | `social.douyin.billboard_account_search.search` | 热点宝账号搜索（按赛道找号） | `keyword` | ≈¥0.005/次 |
 | `social.wechat_oa.account_principal.detail` | 公众号认证主体（判断矩阵号同属一家） | `account` | ≈¥0.037/次 |
+| `social.wechat_channels.profile.detail` | 视频号主页（**贵**） | `username` | ≈¥0.054/次 |
+| `social.wechat_channels.list` | 视频号作品列表（**超贵**，¥0.31/次，按号取） | `username` | ≈¥0.31/次 |
 | `social.wechat_oa.account_search.search` | 公众号搜索 | `keyword` | ≈¥0.1/20 个 |
 | `social.wechat_oa.account_profile.detail` | 公众号资料 | `account`（微信号 / `gh_` ID） | ≈¥0.05/次 |
 | `social.wechat_oa.account_articles.list` | 公众号历史文章 | `account` | ≈¥0.05/30 篇 |
@@ -110,7 +115,13 @@
 - **贵档（≈¥0.037–0.11）**：小红书全部（¥0.037）、公众号（¥0.037–0.107）、快手搜索与账号搜索（¥0.054）、抖音话题搜索（¥0.104）、小红书蒲公英广场（¥0.107）。
 - **最贵（¥0.16）**：豆瓣长评 `social.douban.reviews.comments`，只有真要读整篇影评 / 书评时才打。
 
-「账号对标」最贵的一笔通常是账号搜索本身：先拿便宜的搜索结果页按 author 聚合，再对 3–5 个号查资料，比直接批量搜号省一半以上。
+「账号对标」先打哪一枪，各平台不一样，别一概而论：
+
+- **抖音**：`creator_search`（≈¥0.004/20 个）最便宜，先按赛道词 + 粉丝档圈号；内容搜索（`search`，≈¥0.056/10 条）贵十倍，只用来补漏或按 author 反查。
+- **小红书**：账号搜索与笔记搜索同价（¥0.037），要"看内容再定号"就直接搜笔记，省一次调用。
+- **公众号**：先用 `article_search`（≈¥0.054）搜文章、顺作者找号，比对 `account_search`（¥0.107）直接搜号便宜一半。
+- **快手**：内容搜索与账号搜索都是 ¥0.054，先定准词，一页够用。
+- **视频号**：搜索 ¥0.40、作品列表 ¥0.31，除非用户明确要做视频号，否则不建议为对标打这一档。
 
 ## 电商与选品
 

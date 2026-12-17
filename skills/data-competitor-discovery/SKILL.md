@@ -39,10 +39,11 @@ metadata:
 | 平台 | 圈号入口 | 再查什么 | 注意 |
 | --- | --- | --- | --- |
 | B 站 | `social.bilibili.user_search.search`（`keyword`） | `social.bilibili.profile.detail`（`user_id` 传数字 mid）、`social.bilibili.user_posts.list`、`social.bilibili.followers.list` 拿精确粉丝 | 便宜档，一个赛道词多搜几个同义词也不心疼 |
-| 微博 | `social.weibo.user_search.search` | `social.weibo.user_about.list`（认证 / 简介）、`social.weibo.user_posts.list`、要看他怎么讲某个话题用 `social.weibo.user_post_search.search`（`user_id` + `keyword`） | 便宜档；粉丝数部分行不回，缺了补资料 |
+| 微博 | `social.weibo.user_search.search` | `social.weibo.user_about.list`（认证 / 简介）、`social.weibo.user_posts.list`、要看他怎么讲某个话题用 `social.weibo.user_post_search.search`（`user_id` + `keyword`） | 便宜档；粉丝数按作品行内 `follower_count` → `profile.detail` → `user_about.list` 顺序回退，三处都没有就写「未公开」，不补 0 |
 | 知乎 | `social.zhihu.user_search.search` | `social.zhihu.profile.detail`（传 `url`，不是 id）、`social.zhihu.user_articles.list` | 资料入口只收 `url`；回答型账号看"赞 / 评论比"不看粉丝 |
 | 快手 | `social.kuaishou.user_search.search`，或用 `social.kuaishou.search` 按内容反查作者 | `social.kuaishou.user_posts.list`（`user_id`） | 搜索是贵档（≈¥0.054），先定准赛道词再打 |
 | 公众号 | `social.wechat_oa.account_search.search`（≈¥0.107，最贵） | `social.wechat_oa.account_profile.detail`、`account_articles.list`；怀疑是矩阵号时用 `account_principal.detail` 看认证主体是否同一家 | 同名号多，认 `gh_` 原始 ID；先搜文章再顺作者找号更省 |
+| 视频号 | `social.wechat_channels.profile.detail`（`username`，≈¥0.054）→ `social.wechat_channels.list`（≈¥0.31/次） | 作品量、互动看详情 `video.detail`（`object_id`，≈¥0.046） | **没有账号搜索的便宜入口**：搜索是 ¥0.40/次，只有用户明确要做视频号才值得打；一般从公众号 / 视频号互推里找号更省 |
 | 抖音补充 | `social.douyin.billboard_account_search.search`（热点宝账号搜索，按赛道） | `social.douyin.user_overview.list`（作者一览）、`social.douyin.profile_by_id.detail`（只有数字 UID 时） | 比达人搜索更贴"这个赛道谁在起量"，同价 |
 
 内容反查（两个平台都适用，常常比账号搜索更准）：
@@ -89,6 +90,7 @@ metadata:
 ## 花费与边界
 
 - 10 个候选 ≈ 10–20 次调用（约 ¥0.05–0.6）；深查每个 3 次左右。
+- **先打哪一枪，各平台不同**：抖音先 `creator_search`（≈¥0.004/20 个，最便宜），内容搜索贵十倍只用来补漏；小红书账号搜索与笔记搜索同价（¥0.037），要"看内容再定号"就直接搜笔记；公众号先 `article_search`（≈¥0.054）顺作者找号，比 `account_search`（¥0.107）省一半；快手两种搜索都是 ¥0.054，一页定生死；视频号搜索 ¥0.40，不在明确需求里不打。
 - 只用公开数据：不私信、不关注、不抓粉丝名单。
 - 画像维度只用于判断"人群是否重合"，不用来给具体个人贴标签。
 - 报价与商业指数是平台口径，不等于实际成交价，引用时写明来源与抓取日期。
