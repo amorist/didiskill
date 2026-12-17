@@ -1,5 +1,5 @@
 {
-  "version": "0.7.2",
-  "notice": "新增两个 Monid 免费数据技能：monid-free-social（21 个端点）、monid-free-people（4 个端点），已在仓库内并登记插件清单",
+  "version": "0.7.3",
+  "notice": "新增 amor-prose：按本人语气写中文、给中文稿去 AI 味",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }
