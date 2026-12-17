@@ -1,5 +1,5 @@
 {
-  "version": "0.7.1",
-  "notice": "新增 Monid 两个免费数据技能（社媒 21 端点 / 找人 4 端点）：登记在 README「仓库外」与调度台，代码不进本仓库",
+  "version": "0.7.2",
+  "notice": "新增两个 Monid 免费数据技能：monid-free-social（21 个端点）、monid-free-people（4 个端点），已在仓库内并登记插件清单",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }

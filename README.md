@@ -2,9 +2,9 @@
 
 一堆 Agent 技能，按「内容 / 电商 / 通用」三组来用，目录本身是平铺的，分类只体现在这里的表格和插件清单的 `category` 字段里。
 
-- **内容**（9 个）：选题、对标、拆解、趋势、评论、低粉起量、复盘，另有 AI 短视频、照片小诗视频，以及 Grok Bot 官方课程的学习入口。
+- **内容**（10 个）：选题、对标、拆解、趋势、评论、低粉起量、复盘，另有 AI 短视频、照片小诗视频、Grok Bot 官方课程的学习入口，以及 Monid 免费社媒取数。
 - **电商**（3 个）：选品、报价与选品口径、TikTok Shop 数据查询。
-- **通用**（3 个）：取数底座、抖音开放 CLI、底迪介绍与合作。
+- **通用**（4 个）：取数底座、抖音开放 CLI、底迪介绍与合作，以及 Monid 免费找人。
 
 数据统一走鹦鹉 AI 数据服务（`parrot.amorist.cn`）：先报价、再取数、按统一格式交付；付费和敏感数据这两道门由你点头。不确定选哪个，先把问题丢给 `/didi`——它内置了 12 条常见场景链路。
 
@@ -20,6 +20,7 @@
 | [data-service](skills/data-service/SKILL.md) | 取数底座：入口选择、报价与授权、参数体检、翻页、异步、错误处理、交付规范 | 要接 MCP / 排查 4xx / 额度 / 空结果 |
 | [didi-intro](skills/didi-intro/SKILL.md) | 底迪的身份与能力介绍、四种合作方式（咨询 / Agent 搭建 / 轻陪跑 / 企业培训）与报价、咨询海报 | "你是谁""怎么合作""有没有陪跑" |
 | [douyin-open-cli](skills/douyin-open-cli/SKILL.md) | 抖音开放 CLI 的安装、扫码登录、命令探查、写入前预览与自动升级 | "装一下抖音 CLI"" 升级 douyin-open-cli " |
+| [monid-free-people](skills/monid-free-people/SKILL.md) | Monid 免费找人（$0）：按职位 / 公司 / 地点搜人、一句话描述找人、领英完整资料、工作邮箱，共 4 个端点 | "找某公司某岗位的负责人""补一批工作邮箱" |
 
 ### 内容
 
@@ -33,6 +34,7 @@
 | [data-content-review](skills/data-content-review/SKILL.md) | 回采自己号的作品与互动数，建可比作品表，找出有效选题与形式 | "复盘一下这个月"" 哪条数据最好 " |
 | [kaloclip](skills/kaloclip/SKILL.md) | 商品链接或图片 → 脚本 → 成片，也能逐镜拆解参考视频（按 Kalo Credits 计费） | "做条带货视频"" 把这个视频拆成脚本 " |
 | [grok-bot-university](skills/grok-bot-university/SKILL.md) | Grok Bot 大学：官方 4 篇文章全文 + 21 门课程摘要，按角色给路径与推荐，可同步最新内容 | "Grok Bot 是什么""我该学什么" |
+| [monid-free-social](skills/monid-free-social/SKILL.md) | Monid 免费社媒（$0）：TikTok / Instagram / Reddit / YouTube 共 21 个端点——搜索、账号资料、作品列表、单条详情、评论、逐字稿，含 key 与额度查询 | "查本月 TikTok 爆款""这个 IG 账号怎么样""Reddit 在聊什么" |
 | [photo-poem-blank](skills/photo-poem-blank/SKILL.md) | 读照片 → 写小诗 → 抠局部飞进空格，输出带配乐的竖版视频与封面 | "把这张照片做成小诗视频" |
 
 ### 电商
@@ -42,17 +44,6 @@
 | [data-product-selection](skills/data-product-selection/SKILL.md) | 先定平台，再用销量、佣金、评价、复购等读数判断需求 / 竞争 / 供给 / 可拍性 | "选品"" 这个品能不能做 " |
 | [data-monetization](skills/data-monetization/SKILL.md) | 同量级报价中位数、可带货候选品与内容角度 | "我该报多少钱"" 带什么货 " |
 | [kalodata](skills/kalodata/SKILL.md) | KaloData 的 TikTok Shop 数据：商品/店铺/达人/视频/直播/类目榜单与趋势、以图搜品 | "查 TikTok 卖得最好的品"" 这个达人的 GMV " |
-
-### 仓库外（按路径引用）
-
-Monid 两个免费数据技能直连官方 API，key 只落本机、代码不进本仓库，已装在本机 `~/.agents/skills/`。这里只登记用途与路径，不进 `skills/`、不进插件清单：
-
-| 技能 | 用途 | 什么时候用 |
-| --- | --- | --- |
-| `monid-free-social`（`~/.agents/skills/monid-free-social/`） | Monid 免费社媒：TikTok / Instagram / Reddit / YouTube 共 21 个 $0 端点——搜索、账号资料、作品列表、单条详情、评论、逐字稿 | "查本月 TikTok 爆款""这个 IG 账号怎么样""Reddit 在聊什么" |
-| `monid-free-people`（`~/.agents/skills/monid-free-people/`） | Monid 免费找人：按职位/公司/地点搜人、一句话描述找人、领英完整资料、工作邮箱，共 4 个 $0 端点 | "找某公司某岗位的负责人""补一批工作邮箱" |
-
-两个技能共用一份 key（`~/.didiskill/keys/monid.env`），额度分别是社媒四平台共用 200 次/天、找人每端点 30 次/天，都可用 `python3 scripts/monid.py quota` 查余量。
 
 `data-service` 里的 [能力速查](skills/data-service/references/capabilities.md) 覆盖社媒、全网搜索与核验族常用的能力 id、必填参数和计价档；[接入说明](skills/data-service/references/access.md) 有三个入口的请求示例与错误处理表。
 
@@ -126,7 +117,7 @@ MCP 客户端（Claude Code、Cursor 等）：
 npx -y skills add amorist/didiskill -g --all
 ```
 
-只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 15 个技能（14 个业务技能 + 调度台 `didi`），没有分类子目录）：
+只装一个技能时删掉 `--all`，按提示选择。也可以把技能文件夹整个拷进客户端的 skills 目录（`skills/` 下就是平铺的 17 个技能（16 个业务技能 + 调度台 `didi`），没有分类子目录）：
 
 ```bash
 cp -R skills/* ~/.claude/skills/
@@ -207,6 +198,11 @@ didiskill/
     │   ├── SKILL.md
     │   ├── references/
     │   └── scripts/kb.py
+    ├── monid-free-social/         # Monid 免费社媒：21 个 $0 端点，共用 keys.py
+    │   ├── SKILL.md
+    │   ├── references/
+    │   └── scripts/               # monid.py（run / quota / inspect）+ keys.py
+    ├── monid-free-people/         # Monid 免费找人：4 个 $0 端点，key 与社媒共用
     ├── data-product-selection/    # 电商
     ├── data-monetization/
     └── kalodata/                  # 自带 kalo CLI 与 keys.py
@@ -219,7 +215,6 @@ didiskill/
 - **场景链路**：新套路先在 `skills/didi/SKILL.md` 的「场景链路」里加一条，写清顺序、交接物和必须停下的点，最多四步。
 - **key**：一律走 `keys.py`，只写 `~/.didiskill/keys/*.env`；`shared/keys.py` 改动后同步三份副本。
 - **能力与价格**：技能里给的是"常用起点 + 量级"，调用前以 `data_list_capabilities` / `dataGateway__list_scenes` 的现值为准；改能力只改 `skills/data-service/references/capabilities.md` 一处。
-- **仓库外技能**：Monid 两个免费数据技能（以及私人/付费网关类技能）按约定留在 `~/.agents/skills/`，不在 `skills/`、不进 `marketplace.json`；新增或改动时同步本文件「仓库外」表与调度台的对应小节。
 - **升级**：改完同步 `VERSION`、`UPDATE.json`、`marketplace.json` 的版本号；三者不一致时以 `VERSION` 为准。
 
 ## 许可证
