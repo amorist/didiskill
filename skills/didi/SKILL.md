@@ -16,7 +16,7 @@ description: 底迪 skill 的技能调度台：接住用户的问题，判断该
 每次进入本 Skill，在判断路径之前，先定位本 `SKILL.md` 所在目录并执行版本检查：
 
 ```bash
-DIDISKILL_LOCAL_VERSION="0.7.6"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
+DIDISKILL_LOCAL_VERSION="0.7.7"; bash "<本 SKILL.md 所在目录>/scripts/check-update.sh" "$DIDISKILL_LOCAL_VERSION"
 ```
 
 - 有输出时，把输出原样追加在本次回复的最末尾，单独成段，格式为 `> 🔔 {输出}`。
@@ -139,19 +139,29 @@ python3 "<本 SKILL.md 所在目录>/scripts/list-skills.py"
 `data-competitor-discovery`：抖音先 `creator_search`（≈¥0.004/20 个）圈 15–20 → 小红书用笔记搜索按 author 聚合 → B 站 `user_search` 补 3–5 个 → 合并去重，按同一把尺打分
 停：三个平台粉丝口径不同，不直接比绝对值，每个平台各出一张表；先问清主战场是哪个平台。
 
-**14. 一条爆款跨平台扩散** —— "这条在别的平台火不火""还能不能跟"
+**14. 单平台深挖对标** —— "只做抖音的对标""小红书同赛道谁最值得学""B 站这几个号拆一下"
+只在一个平台内做，不跨平台比。按平台选入口：
+- 抖音：`social.douyin.creator_search.search` 按赛道词圈 15–20（≈¥0.004/20 个，最便宜）→ 行内粉丝与赞粗排 → 前 5 个跑 `social.douyin.user_overview.list` 看内容构成与更新节奏 → 每人取 3 条代表作（`post_history.list`）拿互动中位数
+- 小红书：笔记搜索按 author 聚合（¥0.037/次）→ `profile.detail` 补粉丝 → 看爆款集中在收藏还是点赞（决定是干货型还是情绪型）
+- B 站：`social.bilibili.user_search.search` 圈号 → `followers.list` 补粉丝 → `social.bilibili.video_parts.list` 看长视频的段落结构
+- 公众号：`account_search` 定号 → `account_articles.list` 看选题分布与节奏 → 挑 2 篇 `article_metrics.detail`（账号搜索 ¥0.107，先定人数）
+
+交付一张对标卡：定位一句话 / 内容结构 / 更新节奏 / 爆款公式 / 能抄什么、不能抄什么
+停：粉丝只在同平台内横比；单条爆款高不等于账号强，至少看 3 条取中位数；不把自己的推测写成他的策略。
+
+**15. 一条爆款跨平台扩散** —— "这条在别的平台火不火""还能不能跟"
 `data-viral-teardown` 拆主平台正文/文稿 → 微博 `social.weibo.reposts.list` + `comments` 看二次传播话术 → B 站 `social.bilibili.comments` 看中长视频侧怎么复述 → 判断"仍在扩散 / 已到尾声"
 停：跨平台多是"同题不同作者"，先核对文案或画面再认定是同一条；量级不能跨平台换算。
 
-**15. 公众号矩阵识别** —— "这几个号是不是一家""谁在同一个盘子"
+**16. 公众号矩阵识别** —— "这几个号是不是一家""谁在同一个盘子"
 `social.wechat_oa.account_search.search` 定号 → `social.wechat_oa.account_principal.detail` 比认证主体 → `account_articles.list` 看发文节奏是否互推 → 挑 2 篇 `article_metrics.detail` 看传播
 停：账号搜索 ¥0.107/次，先确认要查几个；主体相同只写"同主体"，不推断同一团队运营。
 
-**16. 低粉爆款跨平台复验** —— "这个低粉爆款是真的吗""能不能照做"
+**17. 低粉爆款跨平台复验** —— "这个低粉爆款是真的吗""能不能照做"
 `social.douyin.billboard_low_fan_explosion.list` 取候选 → B 站 `followers.list` / 微博 `user_about.list` / 快手按搜索抽样补作者粉丝 → 看同题是否只在抖音起量
 停：各平台推荐机制不同，B 站没起量不代表选题不行；结论按平台分开写，不合并成一个"爆款"。
 
-**17. 竞品需求缺口** —— "对手满足了什么、还缺什么"
+**18. 竞品需求缺口** —— "对手满足了什么、还缺什么"
 `data-competitor-discovery` 圈 3 个对标 → `data-viral-teardown` 拆各自最近 3 条 → `data-audience-mining` 取高赞评论与回复 → 输出"已被满足 / 反复被问 / 没人做"三列
 停：评论里的"求链接""求同款"不算需求；写清样本量（N 条评论 / M 条内容），不把频次当比例。
 

@@ -1,5 +1,5 @@
 {
-  "version": "0.7.6",
-  "notice": "补齐视频号真实能力与贵档提示、快手低粉替代口径、微博粉丝回退顺序；新增 5 条国内场景链路",
+  "version": "0.7.7",
+  "notice": "新增「单平台深挖对标」链路（抖音/小红书/B 站/公众号各自入口与停点），场景链路增至 18 条",
   "details_url": "https://github.com/amorist/didiskill/commits/main"
 }
